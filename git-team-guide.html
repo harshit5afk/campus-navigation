@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Navigation - Git Team Guide</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body { font-family: Segoe UI, Arial, sans-serif; color: #202124; line-height: 1.45; font-size: 12pt; }
+  h1 { color: #1769aa; font-size: 25pt; margin-bottom: 4px; }
+  h2 { color: #1769aa; border-bottom: 1px solid #b7d7ef; padding-bottom: 4px; margin-top: 24px; }
+  h3 { color: #333; margin-bottom: 5px; }
+  .subtitle { color: #555; margin-top: 0; }
+  .box { background: #eef7ff; border-left: 4px solid #1769aa; padding: 10px 14px; margin: 12px 0; }
+  .warning { background: #fff7e6; border-left: 4px solid #d88900; padding: 10px 14px; margin: 12px 0; }
+  code, pre { font-family: Consolas, monospace; }
+  pre { background: #f4f4f4; border: 1px solid #ddd; padding: 10px; border-radius: 4px; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  th, td { border: 1px solid #ccc; padding: 7px; text-align: left; vertical-align: top; }
+  th { background: #eaf4fb; }
+  .small { font-size: 10pt; color: #555; }
+</style>
+</head>
+<body>
+<h1>Campus Navigation</h1>
+<p class="subtitle">GitHub Team Collaboration Guide</p>
+
+<div class="box"><strong>Simple rule:</strong> jisne change kiya, woh <strong>push</strong> karega. Jise change lena hai, woh <strong>pull</strong> karega.</div>
+
+<h2>Repository</h2>
+<p><strong>GitHub:</strong> https://github.com/harshit5afk/campus-navigation</p>
+<p>Teammate ka cloned folder:</p>
+<pre>D:\starwars\campus-navigation-github</pre>
+<p>Owner ka local folder:</p>
+<pre>C:\STAR WARS\campus-navigation</pre>
+
+<h2>First-Time Setup</h2>
+<h3>Owner computer</h3>
+<p>Owner ne repository already create aur push kar di hai. Status check:</p>
+<pre>cd "C:\STAR WARS\campus-navigation"
+git status</pre>
+
+<h3>Teammate computer</h3>
+<pre>cd "D:\starwars"
+git clone https://github.com/harshit5afk/campus-navigation.git campus-navigation-github
+cd campus-navigation-github
+git status</pre>
+<p>VS Code/Antigravity mein isi folder ko open karein:</p>
+<pre>D:\starwars\campus-navigation-github</pre>
+
+<h2>Daily Workflow</h2>
+<h3>1. Kaam shuru karne se pehle</h3>
+<p>Apne computer ke project folder mein:</p>
+<pre>git pull origin main</pre>
+
+<h3>2. Code change karein</h3>
+<p>Files edit karein aur application test karein.</p>
+
+<h3>3. Apna change GitHub par bhejein</h3>
+<pre>git add .
+git commit -m "Describe what you changed"
+git push origin main</pre>
+
+<h3>4. Doosra person change le</h3>
+<pre>git pull origin main</pre>
+
+<h2>Example</h2>
+<table>
+<tr><th>Situation</th><th>Command</th></tr>
+<tr><td>Owner ne change kiya</td><td>Owner: <code>git add .</code>, <code>git commit</code>, <code>git push</code><br>Teammate: <code>git pull</code></td></tr>
+<tr><td>Teammate ne change kiya</td><td>Teammate: <code>git add .</code>, <code>git commit</code>, <code>git push</code><br>Owner: <code>git pull</code></td></tr>
+</table>
+
+<h2>Important Rules</h2>
+<ul>
+<li>Kaam start karne se pehle hamesha <code>git pull</code> karein.</li>
+<li>Push karne se pehle application test karein.</li>
+<li>Commit message mein change ka short description likhein.</li>
+<li>Ek hi file ko same time par dono edit na karein.</li>
+<li>MySQL passwords, API keys, tokens, ya secrets GitHub par upload na karein.</li>
+</ul>
+
+<div class="warning"><strong>Conflict aaye to:</strong> Git ka error message copy karke team member ko bhejein. Randomly files delete ya force push na karein.</div>
+
+<h2>Project Run Commands</h2>
+<h3>Frontend</h3>
+<pre>cd "C:\STAR WARS\campus-navigation"
+npm start</pre>
+<p>Frontend: <code>http://localhost:5500</code></p>
+
+<h3>Backend</h3>
+<p>Spring Tools/Eclipse mein <code>CampusNavigationApplication.java</code> par right-click karke <strong>Run As - Spring Boot App</strong> select karein.</p>
+<p>Backend: <code>http://localhost:8080</code></p>
+
+<p class="small">Generated for the Campus Navigation project. Git versions 2.54 and 2.55 are compatible for this workflow.</p>
+</body>
+</html>
