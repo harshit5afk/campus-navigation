@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Campus Navigation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-name">Campus Navigation</span>
+    <span class="brand-sub">Admin dashboard</span>
+  </div>
+  <div class="topbar-spacer"></div>
+  <a class="topbar-link" href="index.html">Back to map</a>
+  <a class="topbar-link" href="#" id="signOutLink" style="display:none">Sign out</a>
+</header>
+
+<!-- ---------- Login gate ---------- -->
+<section class="admin-gate" id="adminGate">
+  <h2>Admin sign in</h2>
+  <p>Enter the admin key set in the backend configuration.</p>
+  <p class="form-error" id="gateError"></p>
+  <div class="field">
+    <label class="field-label" for="adminKeyInput">Admin key</label>
+    <input type="password" class="text-input" id="adminKeyInput" autocomplete="current-password">
+  </div>
+  <div class="button-row">
+    <button class="btn btn-primary" id="adminSignIn">Sign in</button>
+  </div>
+</section>
+
+<!-- ---------- Dashboard ---------- -->
+<main class="admin-shell" id="adminShell" style="display:none">
+  <div class="admin-grid">
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Campus locations</h2>
+        <span class="coord" id="facilityCount"></span>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Coordinates</th>
+              <th style="width:130px"></th>
+            </tr>
+          </thead>
+          <tbody id="facilityRows"></tbody>
+        </table>
+        <p class="empty-note" id="tableEmpty" style="display:none">
+          No locations yet. Add the first one using the form.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="formTitle">Add a location</h2>
+        <button class="btn btn-ghost btn-small" id="resetFormBtn" style="display:none">Cancel edit</button>
+      </div>
+      <div class="card-body">
+        <p class="form-error" id="formError"></p>
+
+        <div id="pickerMap" class="picker-map"></div>
+        <p class="picker-hint">Click anywhere on the map to set the coordinates, or type them below.</p>
+
+        <div class="field">
+          <label class="field-label" for="fName">Name</label>
+          <input class="text-input" id="fName" maxlength="120" required>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fCategory">Category</label>
+          <select class="select" id="fCategory"></select>
+        </div>
+
+        <div class="field-pair">
+          <div class="field">
+            <label class="field-label" for="fLat">Latitude</label>
+            <input class="text-input" id="fLat" type="number" step="0.00001" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="fLng">Longitude</label>
+            <input class="text-input" id="fLng" type="number" step="0.00001" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fBuilding">Building or block</label>
+          <input class="text-input" id="fBuilding" maxlength="120">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fDescription">Description</label>
+          <textarea class="textarea" id="fDescription" maxlength="1000"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fHours">Opening hours</label>
+          <input class="text-input" id="fHours" maxlength="120" placeholder="Mon-Sat, 9:00 AM - 5:00 PM">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fContact">Contact</label>
+          <input class="text-input" id="fContact" maxlength="120" placeholder="080-2846 1100">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fServices">Facilities and services</label>
+          <input class="text-input" id="fServices" maxlength="500" placeholder="Wi-Fi, Printer, Drinking water">
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn-primary" id="saveBtn">Save location</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

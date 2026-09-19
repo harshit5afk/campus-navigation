@@ -1,0 +1,213 @@
+{
+  "_readme": [
+    "EDIT THIS FILE to match your real campus.",
+    "Coordinates below are approximate, centred on Sri Vijaya Vittala Institute of Technology,",
+    "Dodda Gubbi Post, Hennur-Bagalur Road, Bangalore 560077.",
+    "To use your own survey: open Google Maps, right-click a building, copy the lat/lng,",
+    "and paste it below. Then drop the three tables (facilities, path_nodes, path_edges)",
+    "and restart the backend - the seeder refills them from this file.",
+    "Also update campusCenter in frontend/js/config.js to the same centre."
+  ],
+
+  "campusCenter": { "latitude": 13.08510, "longitude": 77.66900, "zoom": 17 },
+
+  "categories": [
+    { "name": "Academic",       "colour": "#1B5E4B", "icon": "\ud83c\udf93" },
+    { "name": "Administration", "colour": "#2D4A7C", "icon": "\ud83c\udfdb\ufe0f" },
+    { "name": "Food",           "colour": "#C2571B", "icon": "\ud83c\udf7d\ufe0f" },
+    { "name": "Accommodation",  "colour": "#6B3FA0", "icon": "\ud83c\udfe0" },
+    { "name": "Sports",         "colour": "#0E7490", "icon": "\u26bd" },
+    { "name": "Medical",        "colour": "#B42318", "icon": "\u2695\ufe0f" },
+    { "name": "Parking",        "colour": "#5A6672", "icon": "\ud83c\udd7f\ufe0f" },
+    { "name": "Other",          "colour": "#8A6D1F", "icon": "\ud83d\udccd" }
+  ],
+
+  "facilities": [
+    {
+      "name": "Main Gate",
+      "category": "Other",
+      "latitude": 13.08375, "longitude": 77.66900,
+      "building": "Campus entrance",
+      "description": "Main entry and exit point of the campus, facing Hennur-Bagalur Road. Security desk and visitor register are here.",
+      "contact": "080-2846 1100",
+      "openingHours": "Open 24 hours",
+      "services": "Security desk, Visitor register, Auto/bus stop"
+    },
+    {
+      "name": "Academic Block A",
+      "category": "Academic",
+      "latitude": 13.08470, "longitude": 77.66850,
+      "building": "Block A",
+      "description": "Ground plus three floors of classrooms and tutorial rooms for first and second year students.",
+      "contact": "080-2846 1105",
+      "openingHours": "Mon-Sat, 8:30 AM - 5:30 PM",
+      "services": "Classrooms, Tutorial rooms, Drinking water, Lift, Notice board"
+    },
+    {
+      "name": "Academic Block B",
+      "category": "Academic",
+      "latitude": 13.08470, "longitude": 77.66955,
+      "building": "Block B",
+      "description": "Senior year classrooms, seminar hall and staff rooms for the core engineering branches.",
+      "contact": "080-2846 1106",
+      "openingHours": "Mon-Sat, 8:30 AM - 5:30 PM",
+      "services": "Classrooms, Seminar hall, Staff rooms, Wi-Fi"
+    },
+    {
+      "name": "Computer Science Department",
+      "category": "Academic",
+      "latitude": 13.08480, "longitude": 77.66800,
+      "building": "Block A, second floor",
+      "description": "CSE and ISE departmental offices, HOD cabin, project room and the departmental library.",
+      "contact": "080-2846 1112",
+      "openingHours": "Mon-Sat, 9:00 AM - 5:00 PM",
+      "services": "HOD office, Faculty cabins, Project room, Departmental library"
+    },
+    {
+      "name": "Computer Lab Complex",
+      "category": "Academic",
+      "latitude": 13.08500, "longitude": 77.66790,
+      "building": "Block A, ground floor",
+      "description": "Four labs with around 180 systems, used for programming, DBMS and networks practicals.",
+      "contact": "080-2846 1115",
+      "openingHours": "Mon-Sat, 9:00 AM - 6:00 PM",
+      "services": "180 systems, High-speed Wi-Fi, Printer, Air conditioned, Projector"
+    },
+    {
+      "name": "Central Library",
+      "category": "Academic",
+      "latitude": 13.08565, "longitude": 77.66845,
+      "building": "Library Block",
+      "description": "Two floor library with reference and lending sections, digital library terminals and a quiet reading hall.",
+      "contact": "080-2846 1120",
+      "openingHours": "Mon-Sat, 8:30 AM - 7:00 PM",
+      "services": "Reading hall, Digital library, Reference section, Photocopy, Wi-Fi"
+    },
+    {
+      "name": "Administrative Office",
+      "category": "Administration",
+      "latitude": 13.08520, "longitude": 77.66890,
+      "building": "Admin Block, ground floor",
+      "description": "Principal's office, accounts, admissions and examination sections. Fee payment and certificates are handled here.",
+      "contact": "080-2846 1101",
+      "openingHours": "Mon-Sat, 9:30 AM - 4:30 PM",
+      "services": "Principal office, Accounts, Admissions, Exam section, Certificate desk"
+    },
+    {
+      "name": "College Canteen",
+      "category": "Food",
+      "latitude": 13.08565, "longitude": 77.66965,
+      "building": "Canteen Block",
+      "description": "Main canteen serving South Indian breakfast, full meals and snacks. Seating for about 200 students.",
+      "contact": "080-2846 1130",
+      "openingHours": "Mon-Sat, 8:00 AM - 6:00 PM",
+      "services": "Breakfast, Lunch, Snacks, UPI payment, Drinking water"
+    },
+    {
+      "name": "Auditorium",
+      "category": "Other",
+      "latitude": 13.08650, "longitude": 77.66960,
+      "building": "Auditorium Block",
+      "description": "Air conditioned 600 seat hall used for seminars, cultural events, guest lectures and placement drives.",
+      "contact": "080-2846 1140",
+      "openingHours": "Open during events, booking via admin office",
+      "services": "600 seats, Stage, Sound system, Projector, Air conditioned, Green room"
+    },
+    {
+      "name": "Parking Area",
+      "category": "Parking",
+      "latitude": 13.08400, "longitude": 77.66850,
+      "building": "Near main gate",
+      "description": "Two-wheeler and four-wheeler parking for students, staff and visitors, with covered bays for bikes.",
+      "openingHours": "Open 24 hours",
+      "services": "Two-wheeler bays, Car parking, Covered shed, CCTV"
+    },
+    {
+      "name": "Sports Ground",
+      "category": "Sports",
+      "latitude": 13.08660, "longitude": 77.66840,
+      "building": "North campus",
+      "description": "Cricket and football ground with a 200 metre running track, plus adjacent basketball and volleyball courts.",
+      "contact": "080-2846 1150",
+      "openingHours": "Daily, 6:00 AM - 7:00 PM",
+      "services": "Cricket pitch, Football field, Running track, Basketball court, Volleyball court"
+    },
+    {
+      "name": "Boys Hostel",
+      "category": "Accommodation",
+      "latitude": 13.08640, "longitude": 77.67010,
+      "building": "Hostel Block 1",
+      "description": "On-campus residence for male students with mess, common room and 24 hour warden support.",
+      "contact": "080-2846 1160",
+      "openingHours": "Open 24 hours, gate closes 9:30 PM",
+      "services": "Mess, Wi-Fi, Common room, Laundry, Warden on duty"
+    },
+    {
+      "name": "Girls Hostel",
+      "category": "Accommodation",
+      "latitude": 13.08620, "longitude": 77.66780,
+      "building": "Hostel Block 2",
+      "description": "On-campus residence for female students with mess, study room and 24 hour security.",
+      "contact": "080-2846 1165",
+      "openingHours": "Open 24 hours, gate closes 8:30 PM",
+      "services": "Mess, Wi-Fi, Study room, Laundry, Security"
+    },
+    {
+      "name": "Medical Room",
+      "category": "Medical",
+      "latitude": 13.08505, "longitude": 77.66960,
+      "building": "Admin Block, ground floor",
+      "description": "First aid room with a nurse on duty during college hours and a doctor visiting twice a week.",
+      "contact": "080-2846 1170",
+      "openingHours": "Mon-Sat, 9:00 AM - 5:00 PM",
+      "services": "First aid, Nurse on duty, Visiting doctor, Rest bed, Ambulance on call"
+    }
+  ],
+
+  "pathNodes": [
+    { "id": "n1",  "latitude": 13.08380, "longitude": 77.66900, "label": "Gate junction" },
+    { "id": "n2",  "latitude": 13.08420, "longitude": 77.66900, "label": "Entrance drive" },
+    { "id": "n3",  "latitude": 13.08470, "longitude": 77.66900, "label": "South junction" },
+    { "id": "n4",  "latitude": 13.08510, "longitude": 77.66900, "label": "Central plaza" },
+    { "id": "n5",  "latitude": 13.08560, "longitude": 77.66900, "label": "North junction" },
+    { "id": "n6",  "latitude": 13.08615, "longitude": 77.66900, "label": "Upper spine" },
+    { "id": "n7",  "latitude": 13.08470, "longitude": 77.66845, "label": "Block A walkway" },
+    { "id": "n8",  "latitude": 13.08480, "longitude": 77.66795, "label": "Lab corner" },
+    { "id": "n9",  "latitude": 13.08560, "longitude": 77.66845, "label": "Library corner" },
+    { "id": "n10", "latitude": 13.08560, "longitude": 77.66790, "label": "West path" },
+    { "id": "n11", "latitude": 13.08470, "longitude": 77.66955, "label": "Block B walkway" },
+    { "id": "n12", "latitude": 13.08505, "longitude": 77.66955, "label": "Medical corner" },
+    { "id": "n13", "latitude": 13.08560, "longitude": 77.66960, "label": "Canteen corner" },
+    { "id": "n14", "latitude": 13.08615, "longitude": 77.67005, "label": "Hostel path" },
+    { "id": "n15", "latitude": 13.08650, "longitude": 77.66850, "label": "Ground entrance" },
+    { "id": "n16", "latitude": 13.08650, "longitude": 77.66955, "label": "Auditorium forecourt" },
+    { "id": "n17", "latitude": 13.08615, "longitude": 77.66790, "label": "North-west path" },
+    { "id": "n18", "latitude": 13.08400, "longitude": 77.66855, "label": "Parking entrance" }
+  ],
+
+  "pathEdges": [
+    { "from": "n1",  "to": "n2",  "pathName": "Main drive" },
+    { "from": "n2",  "to": "n3",  "pathName": "Main drive" },
+    { "from": "n3",  "to": "n4",  "pathName": "Central spine" },
+    { "from": "n4",  "to": "n5",  "pathName": "Central spine" },
+    { "from": "n5",  "to": "n6",  "pathName": "Central spine" },
+    { "from": "n2",  "to": "n18", "pathName": "Parking path" },
+    { "from": "n3",  "to": "n7",  "pathName": "Block A walkway" },
+    { "from": "n7",  "to": "n8",  "pathName": "Lab walkway" },
+    { "from": "n7",  "to": "n9",  "pathName": "West corridor" },
+    { "from": "n9",  "to": "n5",  "pathName": "Library path" },
+    { "from": "n9",  "to": "n10", "pathName": "West path" },
+    { "from": "n8",  "to": "n10", "pathName": "West path" },
+    { "from": "n10", "to": "n17", "pathName": "North-west path" },
+    { "from": "n17", "to": "n15", "pathName": "Ground path" },
+    { "from": "n3",  "to": "n11", "pathName": "Block B walkway" },
+    { "from": "n11", "to": "n12", "pathName": "East corridor" },
+    { "from": "n12", "to": "n13", "pathName": "East corridor" },
+    { "from": "n13", "to": "n5",  "pathName": "Canteen path" },
+    { "from": "n13", "to": "n16", "pathName": "Auditorium path" },
+    { "from": "n16", "to": "n14", "pathName": "Hostel path" },
+    { "from": "n6",  "to": "n15", "pathName": "Ground path" },
+    { "from": "n6",  "to": "n16", "pathName": "Auditorium path" },
+    { "from": "n18", "to": "n7",  "pathName": "Parking path" }
+  ]
+}

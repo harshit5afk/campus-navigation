@@ -1,0 +1,7 @@
+{
+  "name": "campus-navigation",
+  "private": true,
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File .\\scripts\\start.ps1"
+  }
+}
