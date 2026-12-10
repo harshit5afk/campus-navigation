@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .wall { fill: none; stroke: #1e293b; stroke-width: 3; }
+      .lab { fill: #d1fae5; stroke: #059669; stroke-width: 1.5; }
+      .office { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+      .utility { fill: #fce7f3; stroke: #db2777; stroke-width: 1.5; }
+      .common { fill: #e2e8f0; stroke: #475569; stroke-width: 1.5; }
+      .corridor { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; }
+      .courtyard { fill: #ecfdf5; stroke: #10b981; stroke-width: 2; stroke-dasharray: 6,4; }
+      .amphi { fill: #fde68a; stroke: #b45309; stroke-width: 1.5; }
+      .lift { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; }
+      .title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; fill: #1b5e4b; text-anchor: middle; }
+      .sub { font-family: 'Inter', sans-serif; font-size: 13px; fill: #475569; text-anchor: middle; }
+      .lbl { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .lbl-sm { font-family: 'Inter', sans-serif; font-size: 10px; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="900" class="bg" rx="10"/>
+  <text x="600" y="38" class="title">VIJAYA VITTALA INSTITUTE OF TECHNOLOGY — BLOCK A GROUND FLOOR PLAN</text>
+  <text x="600" y="58" class="sub">Plinth Area 2,220 Sqm | Corridor 2.75m Wide | North ↑</text>
+
+  <!-- Outer Building Footprint (Left=160, Top=80, Width=760, Height=770) -->
+  <rect x="160" y="80" width="760" height="770" class="wall"/>
+
+  <!-- 2.75m Corridor Loop -->
+  <rect x="300" y="200" width="480" height="530" class="corridor"/>
+  <!-- Open To Sky Courtyard -->
+  <rect x="345" y="245" width="390" height="440" class="courtyard"/>
+  <line x1="345" y1="245" x2="735" y2="685" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="735" y1="245" x2="345" y2="685" stroke="#94a3b8" stroke-width="1"/>
+  <text x="540" y="485" class="title" font-size="18">OPEN TO SKY</text>
+
+  <!-- Amphitheatre (North Courtyard) -->
+  <rect x="395" y="255" width="290" height="80" class="amphi" rx="4"/>
+  <text x="540" y="300" class="lbl">AMPHITHEATRE</text>
+
+  <!-- Lift 1.8x1.8m (SW Corner) -->
+  <rect x="302" y="685" width="42" height="42" class="lift"/>
+  <text x="323" y="710" class="lbl-sm">LIFT</text>
+
+  <!-- North Wing (014, 015, 016, 001) -->
+  <rect x="160" y="80" width="140" height="120" class="utility"/>
+  <text x="230" y="130" class="lbl">014 Girl's Toilet</text>
+  <text x="230" y="148" class="lbl-sm">9 x 4.425m</text>
+
+  <rect x="300" y="80" width="170" height="120" class="lab"/>
+  <text x="385" y="135" class="lbl">015 Energy Conv. Lab</text>
+  <text x="385" y="153" class="lbl-sm">10 x 9m</text>
+
+  <rect x="470" y="80" width="290" height="120" class="lab"/>
+  <text x="615" y="135" class="lbl">016 FM &amp; Hydraulics Lab</text>
+  <text x="615" y="153" class="lbl-sm">16 x 9m</text>
+
+  <rect x="760" y="80" width="160" height="120" class="lab"/>
+  <text x="840" y="130" class="lbl">001 Comp Graphics</text>
+  <text x="840" y="148" class="lbl-sm">&amp; Network Lab (11.67x9m)</text>
+
+  <!-- Temple & East Porch -->
+  <rect x="920" y="80" width="110" height="90" class="office"/>
+  <text x="975" y="130" class="lbl">TEMPLE</text>
+  <rect x="920" y="200" width="110" height="95" class="common"/>
+  <text x="975" y="242" class="lbl">PORCH</text>
+  <text x="975" y="258" class="lbl-sm">Entrance 5.75m</text>
+
+  <!-- East Wing (002 - 006) -->
+  <rect x="780" y="200" width="140" height="95" class="common"/>
+  <text x="850" y="252" class="lbl">MAIN ENTRANCE</text>
+
+  <rect x="780" y="295" width="140" height="150" class="lab"/>
+  <text x="850" y="362" class="lbl">002 CS Labs</text>
+  <text x="850" y="380" class="lbl-sm">Server/Internet (9x15.5m)</text>
+
+  <rect x="780" y="445" width="140" height="110" class="lab"/>
+  <text x="850" y="495" class="lbl">003 VLSI / DSP</text>
+  <text x="850" y="513" class="lbl-sm">Microprocessor (9x10m)</text>
+
+  <rect x="780" y="555" width="140" height="110" class="lab"/>
+  <text x="850" y="605" class="lbl">004 DS / DBMS</text>
+  <text x="850" y="623" class="lbl-sm">Unix / DAA Lab (9x10m)</text>
+
+  <rect x="780" y="665" width="140" height="40" class="utility"/>
+  <text x="850" y="689" class="lbl-sm">005 UPS Room (9x2.5m)</text>
+
+  <rect x="780" y="705" width="140" height="145" class="lab"/>
+  <text x="850" y="772" class="lbl">006 Sys SW / Web</text>
+  <text x="850" y="790" class="lbl-sm">Microcontroller (9x9m)</text>
+
+  <!-- South Wing (009, 008, 007) -->
+  <rect x="160" y="730" width="210" height="120" class="office"/>
+  <text x="265" y="782" class="lbl">009 Trust Office &amp; Admin</text>
+  <text x="265" y="800" class="lbl-sm">Rest Room / Kitchen</text>
+
+  <rect x="370" y="730" width="210" height="120" class="office"/>
+  <text x="475" y="782" class="lbl">008 Principal &amp; Office</text>
+  <text x="475" y="800" class="lbl-sm">Waiting / Store / Toilets</text>
+
+  <rect x="580" y="730" width="200" height="120" class="lab"/>
+  <text x="680" y="782" class="lbl">007 Surveying Lab</text>
+  <text x="680" y="800" class="lbl-sm">&amp; Exam Section (10x9m)</text>
+
+  <!-- West Wing (012/013, 011, 010) -->
+  <rect x="160" y="200" width="140" height="90" class="utility"/>
+  <text x="230" y="242" class="lbl">012 Boy's Toilet</text>
+  <text x="230" y="260" class="lbl-sm">013 Store Room</text>
+
+  <rect x="160" y="290" width="140" height="250" class="lab"/>
+  <text x="230" y="410" class="lbl">011 Machine Shop</text>
+  <text x="230" y="428" class="lbl-sm">9 x 22.7m</text>
+
+  <rect x="160" y="540" width="140" height="190" class="lab"/>
+  <text x="230" y="630" class="lbl">010 BMT &amp; Met Lab</text>
+  <text x="230" y="648" class="lbl-sm">9 x 12.6m</text>
+</svg>

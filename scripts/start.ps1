@@ -2,10 +2,13 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $backendPath = Join-Path $projectRoot 'backend'
 $frontendPath = Join-Path $projectRoot 'frontend'
 $mavenPath = 'C:\Users\harshit vishwakarma\.maven\maven-3.9.16\bin\mvn.cmd'
+if (-not (Test-Path $mavenPath)) {
+    $mavenPath = Join-Path $backendPath 'mvnw.cmd'
+}
 $javaHome = 'C:\tools'
 
 if (-not (Test-Path (Join-Path $javaHome 'bin\java.exe'))) {
-    throw "Java 25 was not found at $javaHome"
+    throw "Java was not found at $javaHome"
 }
 
 $env:JAVA_HOME = $javaHome
@@ -16,9 +19,9 @@ if (-not (Test-Path $mavenPath)) {
 }
 
 $dbUsername = if ($env:DB_USERNAME) { $env:DB_USERNAME } else { 'root' }
-$dbPassword = if ($env:DB_PASSWORD) { $env:DB_PASSWORD } else { 'root' }
+$dbPassword = if ($env:DB_PASSWORD) { $env:DB_PASSWORD } else { 'senpai004' }
 $adminKey = if ($env:ADMIN_KEY) { $env:ADMIN_KEY } else { 'campus@admin123' }
-$backendCommand = "`$env:DB_USERNAME='$dbUsername'; `$env:DB_PASSWORD='$dbPassword'; `$env:ADMIN_KEY='$adminKey'; & '$mavenPath' clean spring-boot:run"
+$backendCommand = "`$env:JAVA_HOME='$javaHome'; `$env:DB_USERNAME='$dbUsername'; `$env:DB_PASSWORD='$dbPassword'; `$env:ADMIN_KEY='$adminKey'; & '$mavenPath' clean spring-boot:run"
 $frontendCommand = 'python -m http.server 5500'
 
 $backendProcess = $null
@@ -43,7 +46,7 @@ for ($attempt = 0; $attempt -lt 100 -and -not $frontendReady; $attempt++) {
     }
 }
 if ($frontendReady) {
-    Start-Process 'http://localhost:5500'
+    Start-Process -FilePath 'explorer.exe' -ArgumentList 'http://localhost:5500'
 } else {
     Write-Warning 'Frontend did not respond on http://localhost:5500.'
 }

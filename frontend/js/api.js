@@ -19,12 +19,16 @@ const Api = (() => {
   }
 
   /** Wraps fetch, turning any failure into an Error with a readable message. */
-  async function request(path, { method = 'GET', body = null, admin = false } = {}) {
+  async function request(path, { method = 'GET', body = null, admin = false, auth = false } = {}) {
     const headers = {};
     if (body) headers['Content-Type'] = 'application/json';
     if (admin) {
       const key = getAdminKey();
       if (key) headers['X-Admin-Key'] = key;
+    }
+    if (auth) {
+      const token = getToken();
+      if (token) headers['Authorization'] = 'Bearer ' + token;
     }
 
     let response;
@@ -96,6 +100,85 @@ const Api = (() => {
 
     deleteFacility(id) {
       return request('/facilities/' + id, { method: 'DELETE', admin: true });
+    },
+
+    // ---------- Floors & POIs ----------
+
+    getBuildingFloors(facilityId) {
+      return request('/facilities/' + facilityId + '/floors');
+    },
+
+    getFloor(floorId) {
+      return request('/floors/' + floorId);
+    },
+
+    getFloorPois(floorId) {
+      return request('/floors/' + floorId + '/pois');
+    },
+
+    // ---------- Indoor routing ----------
+
+    calculateIndoorRoute(payload) {
+      return request('/indoor-route', { method: 'POST', body: payload });
+    },
+
+    // ---------- Auth ----------
+
+    register(payload) {
+      return request('/auth/register', { method: 'POST', body: payload });
+    },
+
+    login(payload) {
+      return request('/auth/login', { method: 'POST', body: payload });
+    },
+
+    getProfile() {
+      const token = localStorage.getItem('campusNavToken');
+      if (!token) return Promise.reject(new Error('Not logged in'));
+      return request('/user/profile', { method: 'GET', auth: true });
+    },
+
+    getUser() {
+      const raw = localStorage.getItem('campusNavUser');
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch (e) { return null; }
+    },
+
+    setUser(user) {
+      if (!user) localStorage.removeItem('campusNavUser');
+      else localStorage.setItem('campusNavUser', JSON.stringify(user));
+    },
+
+    getToken() {
+      return localStorage.getItem('campusNavToken');
+    },
+
+    setToken(token) {
+      localStorage.setItem('campusNavToken', token);
+    },
+
+    clearToken() {
+      localStorage.removeItem('campusNavToken');
+      localStorage.removeItem('campusNavUser');
+    },
+
+    // ---------- Contacts ----------
+
+    getContacts() {
+      if (!getToken()) return Promise.resolve([]);
+      return request('/contacts', { method: 'GET', auth: true });
+    },
+
+    createContact(payload) {
+      return request('/contacts', { method: 'POST', body: payload, auth: true });
+    },
+
+    updateContact(id, payload) {
+      return request('/contacts/' + id, { method: 'PUT', body: payload, auth: true });
+    },
+
+    deleteContact(id) {
+      return request('/contacts/' + id, { method: 'DELETE', auth: true });
     }
   };
 })();

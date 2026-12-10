@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .wall { fill: none; stroke: #1e293b; stroke-width: 3; }
+      .lab { fill: #d1fae5; stroke: #059669; stroke-width: 1.5; }
+      .class { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; }
+      .office { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+      .library { fill: #ede9fe; stroke: #7c3aed; stroke-width: 1.5; }
+      .utility { fill: #fce7f3; stroke: #db2777; stroke-width: 1.5; }
+      .corridor { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; }
+      .courtyard { fill: #ecfdf5; stroke: #10b981; stroke-width: 2; stroke-dasharray: 6,4; }
+      .amphi { fill: #fde68a; stroke: #b45309; stroke-width: 1.5; }
+      .lift { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; }
+      .title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; fill: #1b5e4b; text-anchor: middle; }
+      .sub { font-family: 'Inter', sans-serif; font-size: 13px; fill: #475569; text-anchor: middle; }
+      .lbl { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .lbl-sm { font-family: 'Inter', sans-serif; font-size: 10px; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="900" class="bg" rx="10"/>
+  <text x="600" y="38" class="title">VIJAYA VITTALA INSTITUTE OF TECHNOLOGY — BLOCK A FIRST FLOOR PLAN</text>
+  <text x="600" y="58" class="sub">Plinth Area 2,220 Sqm | Corridor 2.75m Wide | North ↑</text>
+
+  <!-- Outer Building Footprint -->
+  <rect x="160" y="80" width="760" height="770" class="wall"/>
+
+  <!-- 2.75m Corridor Loop -->
+  <rect x="300" y="200" width="480" height="530" class="corridor"/>
+  <!-- Open To Sky Courtyard -->
+  <rect x="345" y="245" width="390" height="440" class="courtyard"/>
+  <line x1="345" y1="245" x2="735" y2="685" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="735" y1="245" x2="345" y2="685" stroke="#94a3b8" stroke-width="1"/>
+  <text x="540" y="485" class="title" font-size="18">OPEN TO SKY</text>
+
+  <!-- Amphitheatre -->
+  <rect x="395" y="255" width="290" height="80" class="amphi" rx="4"/>
+  <text x="540" y="300" class="lbl">AMPHITHEATRE VIEW</text>
+
+  <!-- Lift 1.8x1.8m -->
+  <rect x="302" y="685" width="42" height="42" class="lift"/>
+  <text x="323" y="710" class="lbl-sm">LIFT</text>
+
+  <!-- North Wing (109, 108, 107, 106) -->
+  <rect x="160" y="80" width="160" height="120" class="utility"/>
+  <text x="240" y="130" class="lbl">109 Girl's Toilet</text>
+  <text x="240" y="148" class="lbl-sm">&amp; Rest Room (9x4.425m)</text>
+
+  <rect x="320" y="80" width="200" height="120" class="office"/>
+  <text x="420" y="135" class="lbl">108 CS Staff Room</text>
+  <text x="420" y="153" class="lbl-sm">10 x 9m</text>
+
+  <rect x="520" y="80" width="240" height="120" class="class"/>
+  <text x="640" y="135" class="lbl">107 Lecture Hall 105</text>
+  <text x="640" y="153" class="lbl-sm">10.925 x 9m</text>
+
+  <rect x="760" y="80" width="160" height="120" class="lab"/>
+  <text x="840" y="135" class="lbl">106 Chemistry Lab</text>
+  <text x="840" y="153" class="lbl-sm">11.67 x 11.67m</text>
+
+  <!-- East Wing (105, 104, 103, 102, 101) -->
+  <rect x="780" y="200" width="140" height="115" class="class"/>
+  <text x="850" y="253" class="lbl">105 Lecture Hall 104</text>
+  <text x="850" y="271" class="lbl-sm">9 x 8.225m</text>
+
+  <rect x="780" y="315" width="140" height="130" class="class"/>
+  <text x="850" y="375" class="lbl">104 Lecture Hall 103</text>
+  <text x="850" y="393" class="lbl-sm">9 x 10m</text>
+
+  <rect x="780" y="445" width="140" height="130" class="class"/>
+  <text x="850" y="505" class="lbl">103 Lecture Hall 102</text>
+  <text x="850" y="523" class="lbl-sm">9 x 10m</text>
+
+  <rect x="780" y="575" width="140" height="130" class="class"/>
+  <text x="850" y="635" class="lbl">102 Lecture Hall 101</text>
+  <text x="850" y="653" class="lbl-sm">9 x 10m</text>
+
+  <rect x="780" y="705" width="140" height="145" class="lab"/>
+  <text x="850" y="772" class="lbl">101 Engg Physics</text>
+  <text x="850" y="790" class="lbl-sm">9 x 11.675m</text>
+
+  <!-- South Wing (Library 115, 116, 117) -->
+  <rect x="160" y="730" width="620" height="120" class="library"/>
+  <text x="470" y="782" class="lbl" font-size="16">LIBRARY &amp; INFO CENTRE (Rooms 115, 116, 117)</text>
+  <text x="470" y="804" class="lbl-sm">Full South Wing Reading &amp; Reference Hall</text>
+
+  <!-- West Wing (111/110, 112, 113, 114) -->
+  <rect x="160" y="200" width="140" height="90" class="utility"/>
+  <text x="230" y="242" class="lbl">111 Boy's Toilet</text>
+  <text x="230" y="260" class="lbl-sm">110 Store Room</text>
+
+  <rect x="160" y="290" width="140" height="130" class="lab"/>
+  <text x="230" y="350" class="lbl">112 Mech M &amp; M Lab</text>
+  <text x="230" y="368" class="lbl-sm">9 x 10.075m</text>
+
+  <rect x="160" y="420" width="140" height="130" class="lab"/>
+  <text x="230" y="480" class="lbl">113 Heat &amp; Mass Lab</text>
+  <text x="230" y="498" class="lbl-sm">9 x 10m</text>
+
+  <rect x="160" y="550" width="140" height="180" class="class"/>
+  <text x="230" y="635" class="lbl">114 Bldg Planning</text>
+  <text x="230" y="653" class="lbl-sm">&amp; Dwg Hall (9x15.075m)</text>
+</svg>

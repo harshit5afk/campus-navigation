@@ -17,6 +17,8 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(adminKeyInterceptor)
                 .addPathPatterns("/api/facilities/**", "/api/facilities")
-                .excludePathPatterns("/api/route", "/api/admin/login");
+                .excludePathPatterns("/api/route", "/api/indoor-route",
+                        "/api/admin/login", "/api/auth/**",
+                        "/api/floors/**", "/api/contacts/**");
     }
 }

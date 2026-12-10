@@ -11,26 +11,95 @@
   await loadData();
 })();
 
+const CAD_COORDS_BY_NAME = {
+  'Main Gate': [13.07669, 77.66615],
+  '2nd Gate (Hostel)': [13.07669, 77.66429],
+  'Academic Block A': [13.07704, 77.66578],
+  'Sri Vidya Ganapathi Temple': [13.07720, 77.66604],
+  'Open-to-Sky Courtyard & Amphitheatre': [13.07712, 77.66578],
+  'Academic Block B': [13.07726, 77.66534],
+  'Block B (Workshop & Seminar Hall)': [13.07726, 77.66534],
+  'Block C (Civil Concrete Lab & Classrooms)': [13.07679, 77.66536],
+  'Computer Science Department': [13.07704, 77.66584],
+  'Computer Lab Complex': [13.07698, 77.66595],
+  'Central Library': [13.07679, 77.66576],
+  'Administrative Office': [13.07679, 77.66568],
+  'College Canteen': [13.07706, 77.66517],
+  'College Canteen & Girls Hostel (Block D)': [13.07706, 77.66517],
+  'Auditorium': [13.07726, 77.66534],
+  'Parking Area': [13.07700, 77.66646],
+  'Tree-Shaded Parking Area': [13.07700, 77.66646],
+  'Sports Ground': [13.07704, 77.66470],
+  'Play Ground': [13.07704, 77.66470],
+  'Basketball Court & RWH Tank': [13.07720, 77.66646],
+  'Outdoor Tennis Court': [13.07681, 77.66646],
+  'Boys Hostel': [13.07711, 77.66418],
+  'Boys Hostel (Block E)': [13.07711, 77.66418],
+  'Girls Hostel': [13.07706, 77.66517],
+  'Medical Room': [13.07685, 77.66560]
+};
+
+function alignLegacyCoordinates(facilities) {
+  return facilities.map(f => {
+    if (f.latitude > 13.080 || f.latitude < 13.0760) {
+      const exact = CAD_COORDS_BY_NAME[f.name];
+      if (exact) {
+        return { ...f, latitude: exact[0], longitude: exact[1] };
+      }
+      if (f.latitude < 13.0760) {
+        return {
+          ...f,
+          latitude: Number((f.latitude + 0.00217).toFixed(5)),
+          longitude: Number((f.longitude - 0.00096).toFixed(5))
+        };
+      }
+      return {
+        ...f,
+        latitude: Number((13.07702 + (f.latitude - 13.08510) * 0.25).toFixed(5)),
+        longitude: Number((77.66539 + (f.longitude - 77.66900) * 0.4).toFixed(5))
+      };
+    }
+    return f;
+  });
+}
+
+function isOutdatedCampusData(rawFacilities) {
+  if (!Array.isArray(rawFacilities) || rawFacilities.length === 0) return true;
+  const hasLegacyCoords = rawFacilities.some(
+    f => f.latitude > 13.080 || f.latitude < 13.0760
+  );
+  const hasVVITBlocks = rawFacilities.some(
+    f => /2nd Gate|Basketball Court|Block[- ]?C|Block[- ]?D/i.test(f.name)
+  );
+  return hasLegacyCoords || !hasVVITBlocks;
+}
+
 async function loadData() {
+  let categories = VVIT_DATA.categories;
+  let facilities = VVIT_DATA.facilities;
+  State.usingLocalVVITData = true;
+
   try {
-    const [categories, facilities] = await Promise.all([
+    const [apiCategories, rawFacilities] = await Promise.all([
       Api.getCategories(),
       Api.getFacilities()
     ]);
 
-    State.categories = categories;
-    State.facilities = facilities;
-
-    Filters.init(categories, applyFilter);
-    Navigation.populateSelects(facilities);
-    CampusMap.renderMarkers(facilities, selectFacility);
-
-    if (facilities.length === 0) {
-      UI.toast('No facilities in the database yet. Add some from the Admin page.', 'warn', 5200);
+    if (!isOutdatedCampusData(rawFacilities)) {
+      categories = apiCategories && apiCategories.length ? apiCategories : VVIT_DATA.categories;
+      facilities = alignLegacyCoordinates(rawFacilities);
+      State.usingLocalVVITData = false;
     }
   } catch (error) {
-    UI.toast(error.message, 'error', 7000);
+    // Fall back silently to VVIT_DATA so 2D map, search, and routing stay accurate offline
   }
+
+  State.categories = categories;
+  State.facilities = facilities;
+
+  Filters.init(categories, applyFilter);
+  Navigation.populateSelects(facilities);
+  CampusMap.renderMarkers(facilities, selectFacility);
 }
 
 function applyFilter() {
@@ -92,6 +161,24 @@ function showDetail(facility) {
 
   document.getElementById('detailRows').innerHTML = html;
   document.getElementById('detailPanel').classList.add('open');
+
+  // Check if building has indoor floor plans and show indoor nav button
+  const indoorBtn = document.getElementById('detailIndoorBtn');
+  if (indoorBtn) indoorBtn.remove();
+
+  Api.getBuildingFloors(facility.id).then(floors => {
+    if (floors && floors.length > 0) {
+      const btn = document.createElement('button');
+      btn.id = 'detailIndoorBtn';
+      btn.className = 'btn btn-primary';
+      btn.textContent = '🏢 Explore Indoor Map';
+      btn.style.marginTop = '8px';
+      btn.addEventListener('click', () => {
+        window.location.href = 'floor-viewer.html?buildingId=' + facility.id;
+      });
+      document.querySelector('.detail-actions').appendChild(btn);
+    }
+  }).catch(() => {});
 }
 
 function closeDetail() {

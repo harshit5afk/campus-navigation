@@ -7,6 +7,7 @@ Technology, Dodda Gubbi Post, Hennur-Bagalur Road, Bengaluru.
 | Layer    | Technology |
 |----------|-----------|
 | Frontend | HTML5, CSS3, vanilla JavaScript, Leaflet.js + OpenStreetMap |
+| 3D View  | Three.js (WebGL), OrbitControls, Procedural Quadrangle Architecture, Day/Night Lighting |
 | Backend  | Java 17, Spring Boot 3.3 |
 | Database | MySQL 8 |
 | Routing  | Dijkstra's shortest path over a campus walkway graph |

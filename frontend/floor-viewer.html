@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Indoor Navigation - Campus Navigation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=3.3">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <a href="index.html" class="back-link" id="backLink">&larr; Campus Map</a>
+      <span class="brand-name" id="buildingName">Indoor Navigation</span>
+    </div>
+    <div class="topbar-spacer"></div>
+    <a class="topbar-link topbar-3d-link" href="3d-campus.html" title="Explore 3D Virtual Campus">
+      <span class="topbar-icon">&#127760;</span> 3D Campus
+    </a>
+    <div id="authNavContainer" class="auth-nav-container">
+      <a class="topbar-btn topbar-btn-login" href="login.html" id="topbarLoginBtn">
+        <span class="auth-btn-icon">&#128100;</span> Sign In
+      </a>
+    </div>
+  </header>
+
+  <main class="floor-workspace">
+
+    <!-- Floor tabs -->
+    <nav class="floor-tabs" id="floorTabs" role="tablist" aria-label="Floor selection">
+      <div class="floor-tabs-loading">Loading floors…</div>
+    </nav>
+
+    <!-- Floor viewer area -->
+    <section class="floor-viewer-area">
+      <div class="floor-viewer" id="floorViewer">
+        <div class="floor-canvas-wrap" id="floorCanvasWrap">
+          <img id="floorImage" class="floor-image" alt="Floor plan" draggable="false">
+          <!-- POI pins and route polyline are drawn as SVG overlay -->
+          <svg id="floorOverlay" class="floor-overlay"></svg>
+        </div>
+      </div>
+
+      <!-- Floor viewer tools -->
+      <div class="floor-tools">
+        <button class="tool-btn" id="zoomInBtn">
+          <span aria-hidden="true">+</span><span class="label">Zoom in</span>
+        </button>
+        <button class="tool-btn" id="zoomOutBtn">
+          <span aria-hidden="true">−</span><span class="label">Zoom out</span>
+        </button>
+        <button class="tool-btn" id="resetZoomBtn">
+          <span aria-hidden="true">↻</span><span class="label">Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Indoor navigation sidebar -->
+    <aside class="indoor-sidebar" id="indoorSidebar">
+      <section class="panel">
+        <h2 class="panel-title">Find a room</h2>
+        <div class="search-wrap" id="indoorSearchWrap">
+          <span class="search-icon" aria-hidden="true">&#9906;</span>
+          <input type="search" id="indoorSearchInput" class="search-input"
+                 placeholder="Lab, classroom, washroom…"
+                 autocomplete="off" aria-label="Search rooms on this floor">
+          <button class="search-clear" id="indoorSearchClear" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="result-list" id="poiResultList"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Indoor directions</h2>
+
+        <div class="field">
+          <label class="field-label" for="indoorFromSelect">From</label>
+          <select class="select" id="indoorFromSelect">
+            <option value="">Choose starting room</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="indoorToSelect">To</label>
+          <select class="select" id="indoorToSelect">
+            <option value="">Choose destination</option>
+          </select>
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn-primary" id="indoorRouteBtn">Navigate</button>
+          <button class="btn btn-ghost" id="indoorClearRouteBtn">Clear</button>
+        </div>
+
+        <div class="route-summary" id="indoorRouteSummary">
+          <p class="route-endpoints" id="indoorRouteEndpoints"></p>
+          <ol class="steps" id="indoorRouteSteps"></ol>
+        </div>
+      </section>
+
+      <!-- POI detail panel -->
+      <div class="poi-detail" id="poiDetail">
+        <div class="poi-detail-head">
+          <span class="poi-type-badge" id="poiTypeBadge"></span>
+          <h3 id="poiDetailName"></h3>
+          <button class="detail-close" id="poiDetailClose">&times;</button>
+        </div>
+        <p id="poiDetailDescription"></p>
+        <div class="detail-actions">
+          <button class="btn btn-primary btn-small" id="poiNavigateBtn">Navigate here</button>
+          <button class="btn btn-ghost btn-small" id="poiStartBtn">Start here</button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+<!-- Emergency Contacts Modal -->
+<div class="modal-overlay hidden" id="contactsModal" role="dialog" aria-modal="true" aria-labelledby="contactsModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <h2 class="modal-title" id="contactsModalTitle">&#128222; Emergency Contacts</h2>
+      <button class="modal-close" id="contactsModalClose" aria-label="Close contacts">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-subtitle">Directly dial campus security or your registered guardians during emergencies.</p>
+      <div class="contacts-list" id="contactsList">
+        <div class="contacts-loading">Loading contacts&hellip;</div>
+      </div>
+      <div class="contacts-add-section">
+        <button class="btn btn-ghost btn-sm" id="showAddContactFormBtn">+ Add New Contact</button>
+        <form id="addContactForm" class="contact-form hidden">
+          <div class="field">
+            <label class="field-label" for="contactNameInput">Name / Organization</label>
+            <input type="text" id="contactNameInput" class="input" placeholder="e.g. Dr. Ramesh Sharma (Father)" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="contactPhoneInput">Phone Number</label>
+              <input type="tel" id="contactPhoneInput" class="input" placeholder="e.g. +91 98765 43210" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="contactRelInput">Relationship</label>
+              <select id="contactRelInput" class="select">
+                <option value="Parent">Parent</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Campus Security">Campus Security</option>
+                <option value="Hostel Warden">Hostel Warden</option>
+                <option value="Friend">Friend</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="contact-form-actions">
+            <button type="submit" class="btn btn-primary btn-sm" id="saveContactBtn">Save Contact</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="cancelAddContactBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js?v=3.2"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth-nav.js?v=3.2"></script>
+<script src="js/floor-map.js"></script>
+<script src="js/indoor-navigation.js"></script>
+</body>
+</html>

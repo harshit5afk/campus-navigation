@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D Campus Navigation &mdash; Sri Vijaya Vittala Institute of Technology</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 3D Campus Stylesheet -->
+  <link rel="stylesheet" href="css/campus-3d.css?v=3">
+</head>
+<body>
+
+<div class="campus-3d-app">
+
+  <!-- Topbar Header -->
+  <header class="topbar-3d">
+    <div class="brand-section">
+      <a href="index.html" class="back-link" title="Return to 2D Campus Map">
+        <span>&larr;</span> <span>2D Map</span>
+      </a>
+      <h1 class="brand-title">
+        <span>Campus 3D Explorer</span>
+        <span class="badge-live-3d">WebGL 3D</span>
+      </h1>
+    </div>
+
+    <div class="topbar-actions">
+      <!-- Time of day atmosphere switcher -->
+      <div class="tod-group" title="Adjust Atmosphere & Lighting">
+        <button class="tod-btn active" id="tod-day">☀️ Day</button>
+        <button class="tod-btn" id="tod-sunset">🌅 Sunset</button>
+        <button class="tod-btn" id="tod-night">🌙 Night</button>
+      </div>
+
+      <!-- First Person Walk Mode Toggle -->
+      <button class="btn-walk" id="walkModeBtn" title="Walk through campus at eye-level">
+        <span>🚶</span> <span>Walk Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3D WebGL Canvas Container -->
+  <div id="canvasContainer"></div>
+
+  <!-- Camera View Presets Floating Bar -->
+  <nav class="view-presets-bar" id="cameraPresets" aria-label="Camera Presets">
+    <!-- Populated dynamically by campus-3d.js -->
+  </nav>
+
+  <!-- Left HUD: Search & Navigation Drawer -->
+  <aside class="hud-panel-left">
+    <!-- Search Facility Box -->
+    <div class="glass-card">
+      <div class="card-title">
+        <span>🔍 Search Campus</span>
+      </div>
+      <div class="search-box">
+        <input type="search" id="search3D" class="search-input-3d" placeholder="Room 106, Library, Block-D, Gate…" autocomplete="off">
+        <div id="searchResults3D" class="search-results-list hidden"></div>
+      </div>
+    </div>
+
+    <!-- 3D Directions & Pathfinding -->
+    <div class="glass-card">
+      <div class="card-title">
+        <span>🧭 3D Directions</span>
+      </div>
+
+      <div class="nav-field">
+        <label class="nav-label" for="routeStart">Starting Point</label>
+        <select id="routeStart" class="nav-select"></select>
+      </div>
+
+      <div class="nav-field">
+        <label class="nav-label" for="routeEnd">Destination</label>
+        <select id="routeEnd" class="nav-select"></select>
+      </div>
+
+      <div class="nav-buttons-row">
+        <button class="btn-primary-3d" id="findRouteBtn">Navigate 3D</button>
+        <button class="btn-ghost-3d" id="clearRoute3DBtn">Clear</button>
+      </div>
+
+      <!-- Route Stats Card -->
+      <div id="routeStatsCard" class="route-stats-box hidden">
+        <div class="route-stat-numbers">
+          <div class="stat-item">
+            <div class="stat-val" id="statDistance">&mdash;</div>
+            <div class="stat-lbl">Distance</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="statWalkTime">&mdash;</div>
+            <div class="stat-lbl">Walk Time</div>
+          </div>
+        </div>
+        <p class="route-desc-text">
+          Follow the animated green path from <strong id="routeStartName"></strong> to <strong id="routeEndName"></strong>.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right HUD: Selected Facility / Floor Info Panel -->
+  <aside class="hud-panel-right">
+    <!-- Facility Info Card -->
+    <div id="facilityDetailsCard" class="glass-card hidden">
+      <div class="card-title">
+        <span id="facilityTitle">Facility Details</span>
+        <button class="card-close-btn" id="facilityCardClose" aria-label="Close">&times;</button>
+      </div>
+      <span class="badge-category" id="facilityCategory">Academic</span>
+      <div class="facility-body">
+        <p id="facilityDesc"></p>
+        <div class="facility-meta-grid">
+          <div class="meta-row">
+            <span class="meta-key">Services:</span>
+            <span class="meta-val" id="facilityServices"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Timings:</span>
+            <span class="meta-val" id="facilityHours"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Helpline:</span>
+            <span class="meta-val" id="facilityContact"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Isolated Floor Details Card -->
+    <div id="floorDetailsCard" class="glass-card hidden">
+      <div class="card-title">
+        <span id="floorCardTitle">Floor Plan</span>
+      </div>
+      <p class="facility-body" id="floorCardDesc"></p>
+      <ul class="room-list-box" id="floorRoomsList"></ul>
+    </div>
+  </aside>
+
+  <!-- Bottom Center: Floor Explorer / Exploded View Bar -->
+  <nav class="floor-selector-bar" id="floorSelector3D" aria-label="Floor Selection">
+    <!-- Populated dynamically by campus-3d.js -->
+  </nav>
+
+  <!-- First Person Walk Mode On-Screen HUD -->
+  <div id="walkHUD" class="walk-hud hidden">
+    <span>🚶 Walk Mode Active</span>
+    <span class="walk-keys">
+      Drag mouse to look 360° &bull; Scroll wheel or <kbd class="kbd">W</kbd><kbd class="kbd">A</kbd><kbd class="kbd">S</kbd><kbd class="kbd">D</kbd> / Arrows to walk (<kbd class="kbd">Shift</kbd> sprint)
+    </span>
+  </div>
+
+</div>
+
+<!-- Three.js and Dependencies -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+
+<!-- 3D Campus Modules -->
+<script src="js/campus-3d-data.js?v=14"></script>
+<script src="js/campus-3d-models.js?v=14"></script>
+<script src="js/campus-3d.js?v=14"></script>
+
+</body>
+</html>

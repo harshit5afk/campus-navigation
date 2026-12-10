@@ -1,213 +1,843 @@
 {
   "_readme": [
-    "EDIT THIS FILE to match your real campus.",
-    "Coordinates below are approximate, centred on Sri Vijaya Vittala Institute of Technology,",
-    "Dodda Gubbi Post, Hennur-Bagalur Road, Bangalore 560077.",
-    "To use your own survey: open Google Maps, right-click a building, copy the lat/lng,",
-    "and paste it below. Then drop the three tables (facilities, path_nodes, path_edges)",
-    "and restart the backend - the seeder refills them from this file.",
-    "Also update campusCenter in frontend/js/config.js to the same centre."
+    "Coordinates aligned to the real Vijaya Vittala Institute of Technology campus:",
+    "#35/1, Hennur-Bagalur Main Road, Dodda Gubbi Post, Bengaluru 560077.",
+    "Site Layout: 5.01 Acres (304.80m x 72m), centered at 13.07485 N, 77.66635 E."
   ],
-
-  "campusCenter": { "latitude": 13.08510, "longitude": 77.66900, "zoom": 17 },
-
+  "campusCenter": {
+    "latitude": 13.07702,
+    "longitude": 77.66539,
+    "zoom": 18
+  },
   "categories": [
-    { "name": "Academic",       "colour": "#1B5E4B", "icon": "\ud83c\udf93" },
-    { "name": "Administration", "colour": "#2D4A7C", "icon": "\ud83c\udfdb\ufe0f" },
-    { "name": "Food",           "colour": "#C2571B", "icon": "\ud83c\udf7d\ufe0f" },
-    { "name": "Accommodation",  "colour": "#6B3FA0", "icon": "\ud83c\udfe0" },
-    { "name": "Sports",         "colour": "#0E7490", "icon": "\u26bd" },
-    { "name": "Medical",        "colour": "#B42318", "icon": "\u2695\ufe0f" },
-    { "name": "Parking",        "colour": "#5A6672", "icon": "\ud83c\udd7f\ufe0f" },
-    { "name": "Other",          "colour": "#8A6D1F", "icon": "\ud83d\udccd" }
+    {
+      "name": "Academic",
+      "colour": "#1B5E4B",
+      "icon": "🎓"
+    },
+    {
+      "name": "Administration",
+      "colour": "#2D4A7C",
+      "icon": "🏛️"
+    },
+    {
+      "name": "Food",
+      "colour": "#C2571B",
+      "icon": "🍽️"
+    },
+    {
+      "name": "Accommodation",
+      "colour": "#6B3FA0",
+      "icon": "🏠"
+    },
+    {
+      "name": "Sports",
+      "colour": "#0E7490",
+      "icon": "⚽"
+    },
+    {
+      "name": "Medical",
+      "colour": "#B42318",
+      "icon": "⚕️"
+    },
+    {
+      "name": "Parking",
+      "colour": "#5A6672",
+      "icon": "🅿️"
+    },
+    {
+      "name": "Other",
+      "colour": "#8A6D1F",
+      "icon": "📍"
+    }
   ],
-
   "facilities": [
     {
       "name": "Main Gate",
       "category": "Other",
-      "latitude": 13.08375, "longitude": 77.66900,
-      "building": "Campus entrance",
-      "description": "Main entry and exit point of the campus, facing Hennur-Bagalur Road. Security desk and visitor register are here.",
+      "latitude": 13.07669,
+      "longitude": 77.66615,
+      "building": "1st Gate (South-East)",
+      "description": "Primary campus entrance on Hennur-Bagalur / Dodda Gubbi Road with granite wing walls, 24/7 security cabin, and main driveway to Block-A.",
       "contact": "080-2846 1100",
       "openingHours": "Open 24 hours",
-      "services": "Security desk, Visitor register, Auto/bus stop"
+      "services": "Security desk, Visitor register, Main entry"
+    },
+    {
+      "name": "2nd Gate (Hostel)",
+      "category": "Other",
+      "latitude": 13.07669,
+      "longitude": 77.66429,
+      "building": "2nd Gate (South-West)",
+      "description": "Secondary entrance on the West boundary next to Block-E Boys Hostel and the Play Ground.",
+      "contact": "080-2846 1100",
+      "openingHours": "Open 6:00 AM - 10:00 PM",
+      "services": "Hostel entry, Play Ground access, Gate security"
     },
     {
       "name": "Academic Block A",
       "category": "Academic",
-      "latitude": 13.08470, "longitude": 77.66850,
-      "building": "Block A",
-      "description": "Ground plus three floors of classrooms and tutorial rooms for first and second year students.",
+      "latitude": 13.07704,
+      "longitude": 77.66578,
+      "building": "Block A (Plinth Area 2,220 Sqm)",
+      "description": "Main 4-storey quadrangle academic block with Open-to-Sky courtyard, Amphitheatre, Ground Floor Labs (001-016), and First Floor Classrooms & Library (101-117).",
       "contact": "080-2846 1105",
       "openingHours": "Mon-Sat, 8:30 AM - 5:30 PM",
-      "services": "Classrooms, Tutorial rooms, Drinking water, Lift, Notice board"
+      "services": "Classrooms, CS/Mech/Physics/Chem Labs, Lift, Restrooms"
     },
     {
-      "name": "Academic Block B",
-      "category": "Academic",
-      "latitude": 13.08470, "longitude": 77.66955,
-      "building": "Block B",
-      "description": "Senior year classrooms, seminar hall and staff rooms for the core engineering branches.",
-      "contact": "080-2846 1106",
-      "openingHours": "Mon-Sat, 8:30 AM - 5:30 PM",
-      "services": "Classrooms, Seminar hall, Staff rooms, Wi-Fi"
+      "name": "Sri Vidya Ganapathi Temple",
+      "category": "Other",
+      "latitude": 13.0772,
+      "longitude": 77.66604,
+      "building": "Block A East Portico",
+      "description": "Campus temple situated right beside the Block A Main Entrance Portico facing the entrance plaza.",
+      "contact": "080-2846 1101",
+      "openingHours": "Daily, 7:00 AM - 7:00 PM",
+      "services": "Temple shrine, Main Portico Plaza"
     },
     {
-      "name": "Computer Science Department",
+      "name": "Open-to-Sky Courtyard & Amphitheatre",
       "category": "Academic",
-      "latitude": 13.08480, "longitude": 77.66800,
-      "building": "Block A, second floor",
-      "description": "CSE and ISE departmental offices, HOD cabin, project room and the departmental library.",
-      "contact": "080-2846 1112",
-      "openingHours": "Mon-Sat, 9:00 AM - 5:00 PM",
-      "services": "HOD office, Faculty cabins, Project room, Departmental library"
+      "latitude": 13.07712,
+      "longitude": 77.66578,
+      "building": "Block A Center",
+      "description": "25.55m x 38.53m central quadrangle inside Block A featuring the stepped concrete amphitheatre stage, red-inlaid courtyard pavers, and palm trees.",
+      "contact": "080-2846 1105",
+      "openingHours": "Mon-Sat, 8:30 AM - 6:00 PM",
+      "services": "Amphitheatre stage, Cultural events, Outdoor seating"
     },
     {
       "name": "Computer Lab Complex",
       "category": "Academic",
-      "latitude": 13.08500, "longitude": 77.66790,
-      "building": "Block A, ground floor",
-      "description": "Four labs with around 180 systems, used for programming, DBMS and networks practicals.",
+      "latitude": 13.07698,
+      "longitude": 77.66595,
+      "building": "Block A, Ground Floor (001-006)",
+      "description": "CS programming, DBMS, Data Structures, Networks, Web Tech, Server, and Microprocessor labs on the Ground Floor East Wing.",
       "contact": "080-2846 1115",
       "openingHours": "Mon-Sat, 9:00 AM - 6:00 PM",
-      "services": "180 systems, High-speed Wi-Fi, Printer, Air conditioned, Projector"
+      "services": "180+ workstations, Gigabit LAN, Wi-Fi, UPS backup"
     },
     {
       "name": "Central Library",
       "category": "Academic",
-      "latitude": 13.08565, "longitude": 77.66845,
-      "building": "Library Block",
-      "description": "Two floor library with reference and lending sections, digital library terminals and a quiet reading hall.",
+      "latitude": 13.07679,
+      "longitude": 77.66576,
+      "building": "Block A, First Floor (115, 116, 117)",
+      "description": "Library & Information Centre spanning the South Wing of Block A First Floor with lending, reference, digital terminals, and reading hall.",
       "contact": "080-2846 1120",
       "openingHours": "Mon-Sat, 8:30 AM - 7:00 PM",
-      "services": "Reading hall, Digital library, Reference section, Photocopy, Wi-Fi"
+      "services": "Reading hall, Digital library, Reference section, Photocopy"
     },
     {
       "name": "Administrative Office",
       "category": "Administration",
-      "latitude": 13.08520, "longitude": 77.66890,
-      "building": "Admin Block, ground floor",
-      "description": "Principal's office, accounts, admissions and examination sections. Fee payment and certificates are handled here.",
+      "latitude": 13.07679,
+      "longitude": 77.66568,
+      "building": "Block A, Ground Floor (008-009)",
+      "description": "Principal cabin, Waiting lounge, Main Office, Trust Office, and Examination Section (007) on the Ground Floor South Wing.",
       "contact": "080-2846 1101",
       "openingHours": "Mon-Sat, 9:30 AM - 4:30 PM",
-      "services": "Principal office, Accounts, Admissions, Exam section, Certificate desk"
+      "services": "Principal office, Admissions, Accounts, Exam section"
     },
     {
-      "name": "College Canteen",
+      "name": "Block B (Workshop & Seminar Hall)",
+      "category": "Academic",
+      "latitude": 13.07726,
+      "longitude": 77.66534,
+      "building": "Block B (North Wing)",
+      "description": "Connected North wing between Block D and Block A housing the Mechanical Workshop and Seminar Hall.",
+      "contact": "080-2846 1122",
+      "openingHours": "Mon-Sat, 9:00 AM - 5:00 PM",
+      "services": "Mechanical Workshop, Seminar Hall"
+    },
+    {
+      "name": "Block C (Civil Concrete Lab & Classrooms)",
+      "category": "Academic",
+      "latitude": 13.07679,
+      "longitude": 77.66536,
+      "building": "Block C (South Wing)",
+      "description": "Connected South wing housing the Civil Concrete Technology Lab and additional classrooms.",
+      "contact": "080-2846 1118",
+      "openingHours": "Mon-Sat, 8:30 AM - 5:30 PM",
+      "services": "Civil Concrete Lab, Classrooms"
+    },
+    {
+      "name": "College Canteen & Girls Hostel (Block D)",
       "category": "Food",
-      "latitude": 13.08565, "longitude": 77.66965,
-      "building": "Canteen Block",
-      "description": "Main canteen serving South Indian breakfast, full meals and snacks. Seating for about 200 students.",
+      "latitude": 13.07706,
+      "longitude": 77.66517,
+      "building": "Block D (West-Center Wing)",
+      "description": "College Canteen serving South Indian meals, breakfast and snacks, plus Girls Hostel accommodation with a covered ground-floor passage to the Play Ground.",
       "contact": "080-2846 1130",
-      "openingHours": "Mon-Sat, 8:00 AM - 6:00 PM",
-      "services": "Breakfast, Lunch, Snacks, UPI payment, Drinking water"
+      "openingHours": "Daily, 7:30 AM - 8:30 PM",
+      "services": "Canteen dining, Breakfast & Lunch, Girls Hostel, Play Ground Passage"
     },
     {
-      "name": "Auditorium",
-      "category": "Other",
-      "latitude": 13.08650, "longitude": 77.66960,
-      "building": "Auditorium Block",
-      "description": "Air conditioned 600 seat hall used for seminars, cultural events, guest lectures and placement drives.",
-      "contact": "080-2846 1140",
-      "openingHours": "Open during events, booking via admin office",
-      "services": "600 seats, Stage, Sound system, Projector, Air conditioned, Green room"
-    },
-    {
-      "name": "Parking Area",
-      "category": "Parking",
-      "latitude": 13.08400, "longitude": 77.66850,
-      "building": "Near main gate",
-      "description": "Two-wheeler and four-wheeler parking for students, staff and visitors, with covered bays for bikes.",
-      "openingHours": "Open 24 hours",
-      "services": "Two-wheeler bays, Car parking, Covered shed, CCTV"
-    },
-    {
-      "name": "Sports Ground",
+      "name": "Play Ground",
       "category": "Sports",
-      "latitude": 13.08660, "longitude": 77.66840,
-      "building": "North campus",
-      "description": "Cricket and football ground with a 200 metre running track, plus adjacent basketball and volleyball courts.",
+      "latitude": 13.07704,
+      "longitude": 77.6647,
+      "building": "West Campus Field",
+      "description": "Large outdoor Play Ground between Block D and Block E for cricket, football, and athletics.",
       "contact": "080-2846 1150",
       "openingHours": "Daily, 6:00 AM - 7:00 PM",
-      "services": "Cricket pitch, Football field, Running track, Basketball court, Volleyball court"
+      "services": "Cricket pitch, Football field, Running track"
     },
     {
-      "name": "Boys Hostel",
+      "name": "Boys Hostel (Block E)",
       "category": "Accommodation",
-      "latitude": 13.08640, "longitude": 77.67010,
-      "building": "Hostel Block 1",
-      "description": "On-campus residence for male students with mess, common room and 24 hour warden support.",
+      "latitude": 13.07711,
+      "longitude": 77.66418,
+      "building": "Block E (5 Floors)",
+      "description": "5-storey L-shaped on-campus residence for male students on the West boundary with mess, common room, and 24/7 warden support.",
       "contact": "080-2846 1160",
-      "openingHours": "Open 24 hours, gate closes 9:30 PM",
-      "services": "Mess, Wi-Fi, Common room, Laundry, Warden on duty"
+      "openingHours": "Open 24 hours",
+      "services": "Dormitories, Mess, Wi-Fi, Study rooms, Warden on duty"
     },
     {
-      "name": "Girls Hostel",
-      "category": "Accommodation",
-      "latitude": 13.08620, "longitude": 77.66780,
-      "building": "Hostel Block 2",
-      "description": "On-campus residence for female students with mess, study room and 24 hour security.",
-      "contact": "080-2846 1165",
-      "openingHours": "Open 24 hours, gate closes 8:30 PM",
-      "services": "Mess, Wi-Fi, Study room, Laundry, Security"
+      "name": "Basketball Court & RWH Tank",
+      "category": "Sports",
+      "latitude": 13.0772,
+      "longitude": 77.66646,
+      "building": "North-East Sports Zone",
+      "description": "Outdoor concrete Basketball Court situated beside the Rainwater Harvesting (RWH) Tank on the North-East side.",
+      "contact": "080-2846 1130",
+      "openingHours": "Daily, 6:00 AM - 7:30 PM",
+      "services": "Basketball court, Floodlights, Rainwater Harvesting Tank"
+    },
+    {
+      "name": "Tree-Shaded Parking Area",
+      "category": "Parking",
+      "latitude": 13.077,
+      "longitude": 77.66646,
+      "building": "East Parking Zone",
+      "description": "Student and faculty parking lot shaded by dense mango and garden trees between the Basketball Court and Tennis Court.",
+      "openingHours": "Mon-Sat, 7:30 AM - 7:30 PM",
+      "services": "Car parking, Two-wheeler parking, Tree shade"
+    },
+    {
+      "name": "Outdoor Tennis Court",
+      "category": "Sports",
+      "latitude": 13.07681,
+      "longitude": 77.66646,
+      "building": "South-East Corner",
+      "description": "East-West outdoor asphalt Tennis Court located right beside Hennur-Bagalur Main Road and the Main Gate.",
+      "contact": "080-2846 1130",
+      "openingHours": "Daily, 6:00 AM - 7:30 PM",
+      "services": "Tennis court, Net, Perimeter fencing"
     },
     {
       "name": "Medical Room",
       "category": "Medical",
-      "latitude": 13.08505, "longitude": 77.66960,
-      "building": "Admin Block, ground floor",
-      "description": "First aid room with a nurse on duty during college hours and a doctor visiting twice a week.",
+      "latitude": 13.07685,
+      "longitude": 77.6656,
+      "building": "Block A, Ground Floor",
+      "description": "First aid room with a nurse on duty during college hours and ambulance support.",
       "contact": "080-2846 1170",
       "openingHours": "Mon-Sat, 9:00 AM - 5:00 PM",
-      "services": "First aid, Nurse on duty, Visiting doctor, Rest bed, Ambulance on call"
+      "services": "First aid, Nurse on duty, Rest bed, Ambulance on call"
     }
   ],
-
   "pathNodes": [
-    { "id": "n1",  "latitude": 13.08380, "longitude": 77.66900, "label": "Gate junction" },
-    { "id": "n2",  "latitude": 13.08420, "longitude": 77.66900, "label": "Entrance drive" },
-    { "id": "n3",  "latitude": 13.08470, "longitude": 77.66900, "label": "South junction" },
-    { "id": "n4",  "latitude": 13.08510, "longitude": 77.66900, "label": "Central plaza" },
-    { "id": "n5",  "latitude": 13.08560, "longitude": 77.66900, "label": "North junction" },
-    { "id": "n6",  "latitude": 13.08615, "longitude": 77.66900, "label": "Upper spine" },
-    { "id": "n7",  "latitude": 13.08470, "longitude": 77.66845, "label": "Block A walkway" },
-    { "id": "n8",  "latitude": 13.08480, "longitude": 77.66795, "label": "Lab corner" },
-    { "id": "n9",  "latitude": 13.08560, "longitude": 77.66845, "label": "Library corner" },
-    { "id": "n10", "latitude": 13.08560, "longitude": 77.66790, "label": "West path" },
-    { "id": "n11", "latitude": 13.08470, "longitude": 77.66955, "label": "Block B walkway" },
-    { "id": "n12", "latitude": 13.08505, "longitude": 77.66955, "label": "Medical corner" },
-    { "id": "n13", "latitude": 13.08560, "longitude": 77.66960, "label": "Canteen corner" },
-    { "id": "n14", "latitude": 13.08615, "longitude": 77.67005, "label": "Hostel path" },
-    { "id": "n15", "latitude": 13.08650, "longitude": 77.66850, "label": "Ground entrance" },
-    { "id": "n16", "latitude": 13.08650, "longitude": 77.66955, "label": "Auditorium forecourt" },
-    { "id": "n17", "latitude": 13.08615, "longitude": 77.66790, "label": "North-west path" },
-    { "id": "n18", "latitude": 13.08400, "longitude": 77.66855, "label": "Parking entrance" }
+    {
+      "id": "n1",
+      "latitude": 13.07669,
+      "longitude": 77.66615,
+      "label": "Main Gate (1st Gate)"
+    },
+    {
+      "id": "n2",
+      "latitude": 13.0769,
+      "longitude": 77.66613,
+      "label": "Main Driveway"
+    },
+    {
+      "id": "n3",
+      "latitude": 13.07716,
+      "longitude": 77.66609,
+      "label": "Entrance Plaza"
+    },
+    {
+      "id": "n4",
+      "latitude": 13.07716,
+      "longitude": 77.66596,
+      "label": "Block A East Porch"
+    },
+    {
+      "id": "n5",
+      "latitude": 13.07704,
+      "longitude": 77.66578,
+      "label": "Block A Courtyard"
+    },
+    {
+      "id": "n6",
+      "latitude": 13.07682,
+      "longitude": 77.66578,
+      "label": "Block A South Wing"
+    },
+    {
+      "id": "n7",
+      "latitude": 13.07698,
+      "longitude": 77.66595,
+      "label": "CS Lab Corridor"
+    },
+    {
+      "id": "n8",
+      "latitude": 13.07704,
+      "longitude": 77.66549,
+      "label": "West Passage Entry"
+    },
+    {
+      "id": "n9",
+      "latitude": 13.07704,
+      "longitude": 77.66532,
+      "label": "Central Courtyard (Blocks B-D-C)"
+    },
+    {
+      "id": "n10",
+      "latitude": 13.07722,
+      "longitude": 77.66534,
+      "label": "Block B Workshop Path"
+    },
+    {
+      "id": "n11",
+      "latitude": 13.07684,
+      "longitude": 77.66536,
+      "label": "Block C Civil Lab Path"
+    },
+    {
+      "id": "n12",
+      "latitude": 13.07691,
+      "longitude": 77.66517,
+      "label": "Block D Passage Arch"
+    },
+    {
+      "id": "n13",
+      "latitude": 13.07704,
+      "longitude": 77.6647,
+      "label": "Play Ground Center"
+    },
+    {
+      "id": "n14",
+      "latitude": 13.07669,
+      "longitude": 77.66429,
+      "label": "2nd Gate (Hostel Gate)"
+    },
+    {
+      "id": "n15",
+      "latitude": 13.07709,
+      "longitude": 77.66426,
+      "label": "Block E Boys Hostel"
+    },
+    {
+      "id": "n16",
+      "latitude": 13.077,
+      "longitude": 77.66639,
+      "label": "East Parking Lot"
+    },
+    {
+      "id": "n17",
+      "latitude": 13.0772,
+      "longitude": 77.66639,
+      "label": "Basketball Court & RWH"
+    },
+    {
+      "id": "n18",
+      "latitude": 13.07681,
+      "longitude": 77.66639,
+      "label": "Tennis Court Path"
+    }
   ],
-
   "pathEdges": [
-    { "from": "n1",  "to": "n2",  "pathName": "Main drive" },
-    { "from": "n2",  "to": "n3",  "pathName": "Main drive" },
-    { "from": "n3",  "to": "n4",  "pathName": "Central spine" },
-    { "from": "n4",  "to": "n5",  "pathName": "Central spine" },
-    { "from": "n5",  "to": "n6",  "pathName": "Central spine" },
-    { "from": "n2",  "to": "n18", "pathName": "Parking path" },
-    { "from": "n3",  "to": "n7",  "pathName": "Block A walkway" },
-    { "from": "n7",  "to": "n8",  "pathName": "Lab walkway" },
-    { "from": "n7",  "to": "n9",  "pathName": "West corridor" },
-    { "from": "n9",  "to": "n5",  "pathName": "Library path" },
-    { "from": "n9",  "to": "n10", "pathName": "West path" },
-    { "from": "n8",  "to": "n10", "pathName": "West path" },
-    { "from": "n10", "to": "n17", "pathName": "North-west path" },
-    { "from": "n17", "to": "n15", "pathName": "Ground path" },
-    { "from": "n3",  "to": "n11", "pathName": "Block B walkway" },
-    { "from": "n11", "to": "n12", "pathName": "East corridor" },
-    { "from": "n12", "to": "n13", "pathName": "East corridor" },
-    { "from": "n13", "to": "n5",  "pathName": "Canteen path" },
-    { "from": "n13", "to": "n16", "pathName": "Auditorium path" },
-    { "from": "n16", "to": "n14", "pathName": "Hostel path" },
-    { "from": "n6",  "to": "n15", "pathName": "Ground path" },
-    { "from": "n6",  "to": "n16", "pathName": "Auditorium path" },
-    { "from": "n18", "to": "n7",  "pathName": "Parking path" }
+    {
+      "from": "n1",
+      "to": "n2",
+      "pathName": "Main entrance drive"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "pathName": "Entrance plaza walk"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "pathName": "Block A portico approach"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "pathName": "Block A foyer"
+    },
+    {
+      "from": "n4",
+      "to": "n7",
+      "pathName": "East wing corridor"
+    },
+    {
+      "from": "n5",
+      "to": "n7",
+      "pathName": "Courtyard East gallery"
+    },
+    {
+      "from": "n5",
+      "to": "n6",
+      "pathName": "Courtyard South gallery"
+    },
+    {
+      "from": "n5",
+      "to": "n8",
+      "pathName": "Block A West entry"
+    },
+    {
+      "from": "n8",
+      "to": "n9",
+      "pathName": "Central courtyard walk"
+    },
+    {
+      "from": "n9",
+      "to": "n10",
+      "pathName": "Block B walkway"
+    },
+    {
+      "from": "n9",
+      "to": "n11",
+      "pathName": "Block C walkway"
+    },
+    {
+      "from": "n9",
+      "to": "n12",
+      "pathName": "Block D passage"
+    },
+    {
+      "from": "n12",
+      "to": "n13",
+      "pathName": "Play Ground path"
+    },
+    {
+      "from": "n13",
+      "to": "n14",
+      "pathName": "Hostel gate path"
+    },
+    {
+      "from": "n13",
+      "to": "n15",
+      "pathName": "Boys Hostel path"
+    },
+    {
+      "from": "n14",
+      "to": "n15",
+      "pathName": "Hostel drive"
+    },
+    {
+      "from": "n2",
+      "to": "n18",
+      "pathName": "Tennis court walk"
+    },
+    {
+      "from": "n2",
+      "to": "n16",
+      "pathName": "Parking lane"
+    },
+    {
+      "from": "n16",
+      "to": "n17",
+      "pathName": "Basketball court path"
+    },
+    {
+      "from": "n3",
+      "to": "n16",
+      "pathName": "Plaza to parking"
+    },
+    {
+      "from": "n1",
+      "to": "n14",
+      "pathName": "Hennur-Bagalur Main Rd"
+    }
+  ],
+  "floors": [
+    {
+      "facilityName": "Academic Block A",
+      "floorNumber": 0,
+      "floorName": "Ground Floor (001-016)",
+      "imageUrl": "/floor-plans/block-a-ground.svg",
+      "imageWidth": 1200,
+      "imageHeight": 900
+    },
+    {
+      "facilityName": "Academic Block A",
+      "floorNumber": 1,
+      "floorName": "First Floor (101-117)",
+      "imageUrl": "/floor-plans/block-a-first.svg",
+      "imageWidth": 1200,
+      "imageHeight": 900
+    }
+  ],
+  "pois": [
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "Main Entrance & Porch",
+      "type": "GATE",
+      "x": 920,
+      "y": 248,
+      "description": "5.75m Main Entrance & Sri Vidya Ganapathi Portico"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "001 Comp Graphics Lab",
+      "type": "LAB",
+      "x": 840,
+      "y": 140,
+      "description": "Comp Graphics & Network Prog Lab (CS) - 11.67x9m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "002 CS / Server Lab",
+      "type": "LAB",
+      "x": 850,
+      "y": 370,
+      "description": "Basic Comp Skills, Server & Internet Lab - 9x15.5m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "003 VLSI / DSP Lab",
+      "type": "LAB",
+      "x": 850,
+      "y": 500,
+      "description": "HDL & VLSI, Microprocessor & DSP Lab - 9x10m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "004 DS / DBMS Lab",
+      "type": "LAB",
+      "x": 850,
+      "y": 610,
+      "description": "Data Structures, Unix, DBMS & DAA Lab - 9x10m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "006 Sys SW / Web Lab",
+      "type": "LAB",
+      "x": 850,
+      "y": 775,
+      "description": "Sys SW, Web Prog & Microcontroller Lab - 9x9m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "007 Surveying & Exam Section",
+      "type": "LAB",
+      "x": 680,
+      "y": 790,
+      "description": "Surveying Lab & Examination Section - 10.075x9m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "008 Principal & Office",
+      "type": "HOD_OFFICE",
+      "x": 475,
+      "y": 790,
+      "description": "Principal Cabin, Waiting & Office"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "009 Trust & Admin Office",
+      "type": "STAFF_ROOM",
+      "x": 265,
+      "y": 790,
+      "description": "Administration Room & Trust Office"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "010 BMT & Met Lab",
+      "type": "LAB",
+      "x": 230,
+      "y": 635,
+      "description": "BMT & Metallographic Lab - 9x12.6m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "011 Machine Shop Lab",
+      "type": "LAB",
+      "x": 230,
+      "y": 415,
+      "description": "Machine Shop Lab - 9x22.7m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "015 Energy Conversion Lab",
+      "type": "LAB",
+      "x": 385,
+      "y": 140,
+      "description": "Energy Conversion Lab - 10x9m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "016 FM & Hydraulics Lab",
+      "type": "LAB",
+      "x": 615,
+      "y": 140,
+      "description": "FM & Hydraulics Lab - 16x9m"
+    },
+    {
+      "floorKey": "Academic Block A-0",
+      "name": "Lift (GF)",
+      "type": "LIFT",
+      "x": 323,
+      "y": 705,
+      "description": "1.8x1.8m Elevator"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "106 Chemistry Lab",
+      "type": "LAB",
+      "x": 840,
+      "y": 140,
+      "description": "Chemistry Lab - 11.67x11.67m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "105 Lecture Hall 104",
+      "type": "CLASSROOM",
+      "x": 850,
+      "y": 258,
+      "description": "Lecture Hall 104 - 9x8.225m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "104 Lecture Hall 103",
+      "type": "CLASSROOM",
+      "x": 850,
+      "y": 380,
+      "description": "Lecture Hall 103 - 9x10m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "103 Lecture Hall 102",
+      "type": "CLASSROOM",
+      "x": 850,
+      "y": 510,
+      "description": "Lecture Hall 102 - 9x10m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "102 Lecture Hall 101",
+      "type": "CLASSROOM",
+      "x": 850,
+      "y": 640,
+      "description": "Lecture Hall 101 - 9x10m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "101 Engg Physics Lab",
+      "type": "LAB",
+      "x": 850,
+      "y": 775,
+      "description": "Engineering Physics Lab - 9x11.675m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "115-117 Library & Info Centre",
+      "type": "LIBRARY",
+      "x": 470,
+      "y": 790,
+      "description": "Central Library & Info Centre (115, 116, 117)"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "114 Bldg Planning & Dwg Hall",
+      "type": "CLASSROOM",
+      "x": 230,
+      "y": 640,
+      "description": "Building Planning & Drawing Hall - 9x15.075m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "113 Heat & Mass Transfer Lab",
+      "type": "LAB",
+      "x": 230,
+      "y": 485,
+      "description": "Heat & Mass Transfer Lab - 9x10m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "112 Mech M & M Lab",
+      "type": "LAB",
+      "x": 230,
+      "y": 355,
+      "description": "Mechanical M & M Lab - 9x10.075m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "108 CS Staff Room",
+      "type": "STAFF_ROOM",
+      "x": 420,
+      "y": 140,
+      "description": "Computer Science Staff Room - 10x9m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "107 Lecture Hall 105",
+      "type": "CLASSROOM",
+      "x": 640,
+      "y": 140,
+      "description": "Lecture Hall 105 - 10.925x9m"
+    },
+    {
+      "floorKey": "Academic Block A-1",
+      "name": "Lift (1F)",
+      "type": "LIFT",
+      "x": 323,
+      "y": 705,
+      "description": "1.8x1.8m Elevator"
+    }
+  ],
+  "indoorNodes": [
+    {
+      "id": "ba-g1",
+      "floorKey": "Academic Block A-0",
+      "x": 920,
+      "y": 248,
+      "label": "Main Entrance",
+      "isConnector": false
+    },
+    {
+      "id": "ba-g2",
+      "floorKey": "Academic Block A-0",
+      "x": 760,
+      "y": 248,
+      "label": "East corridor North",
+      "isConnector": false
+    },
+    {
+      "id": "ba-g3",
+      "floorKey": "Academic Block A-0",
+      "x": 760,
+      "y": 705,
+      "label": "East corridor South",
+      "isConnector": false
+    },
+    {
+      "id": "ba-g4",
+      "floorKey": "Academic Block A-0",
+      "x": 475,
+      "y": 705,
+      "label": "South corridor",
+      "isConnector": false
+    },
+    {
+      "id": "ba-g5",
+      "floorKey": "Academic Block A-0",
+      "x": 323,
+      "y": 705,
+      "label": "Lift (GF)",
+      "isConnector": true,
+      "connectsToNode": "ba-15"
+    },
+    {
+      "id": "ba-g6",
+      "floorKey": "Academic Block A-0",
+      "x": 323,
+      "y": 225,
+      "label": "West corridor North",
+      "isConnector": false
+    },
+    {
+      "id": "ba-12",
+      "floorKey": "Academic Block A-1",
+      "x": 760,
+      "y": 225,
+      "label": "1F East corridor North",
+      "isConnector": false
+    },
+    {
+      "id": "ba-13",
+      "floorKey": "Academic Block A-1",
+      "x": 760,
+      "y": 705,
+      "label": "1F East corridor South",
+      "isConnector": false
+    },
+    {
+      "id": "ba-14",
+      "floorKey": "Academic Block A-1",
+      "x": 475,
+      "y": 705,
+      "label": "1F Library corridor",
+      "isConnector": false
+    },
+    {
+      "id": "ba-15",
+      "floorKey": "Academic Block A-1",
+      "x": 323,
+      "y": 705,
+      "label": "Lift (1F)",
+      "isConnector": false
+    },
+    {
+      "id": "ba-16",
+      "floorKey": "Academic Block A-1",
+      "x": 323,
+      "y": 225,
+      "label": "1F West corridor North",
+      "isConnector": false
+    }
+  ],
+  "indoorEdges": [
+    {
+      "from": "ba-g1",
+      "to": "ba-g2",
+      "pathName": "Entrance foyer"
+    },
+    {
+      "from": "ba-g2",
+      "to": "ba-g3",
+      "pathName": "GF East corridor"
+    },
+    {
+      "from": "ba-g3",
+      "to": "ba-g4",
+      "pathName": "GF South corridor"
+    },
+    {
+      "from": "ba-g4",
+      "to": "ba-g5",
+      "pathName": "To Lift (GF)"
+    },
+    {
+      "from": "ba-g5",
+      "to": "ba-g6",
+      "pathName": "GF West corridor"
+    },
+    {
+      "from": "ba-g6",
+      "to": "ba-g2",
+      "pathName": "GF North corridor"
+    },
+    {
+      "from": "ba-15",
+      "to": "ba-14",
+      "pathName": "To Library"
+    },
+    {
+      "from": "ba-14",
+      "to": "ba-13",
+      "pathName": "1F South corridor"
+    },
+    {
+      "from": "ba-13",
+      "to": "ba-12",
+      "pathName": "1F East corridor"
+    },
+    {
+      "from": "ba-12",
+      "to": "ba-16",
+      "pathName": "1F North corridor"
+    },
+    {
+      "from": "ba-16",
+      "to": "ba-15",
+      "pathName": "1F West corridor"
+    }
   ]
 }

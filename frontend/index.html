@@ -11,7 +11,7 @@
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3.3">
 </head>
 <body>
 
@@ -23,6 +23,17 @@
       <span class="brand-sub">Sri Vijaya Vittala Institute of Technology, Bengaluru</span>
     </div>
     <div class="topbar-spacer"></div>
+    <a class="topbar-link topbar-3d-link" href="3d-campus.html" title="Explore 3D Virtual Campus model">
+      <span class="topbar-icon">&#127760;</span> 3D Campus
+    </a>
+    <a class="topbar-link topbar-indoor-link" href="floor-viewer.html" title="Explore building floor plans and rooms">
+      <span class="topbar-icon">&#128506;</span> Indoor Maps
+    </a>
+    <div id="authNavContainer" class="auth-nav-container">
+      <a class="topbar-btn topbar-btn-login" href="login.html" id="topbarLoginBtn">
+        <span class="auth-btn-icon">&#128100;</span> Sign In
+      </a>
+    </div>
     <a class="topbar-link" href="admin.html">Admin</a>
   </header>
 
@@ -60,6 +71,12 @@
           </select>
         </div>
 
+        <div class="swap-row">
+          <button type="button" class="swap-btn" id="swapRouteBtn"
+                  title="Swap start and destination"
+                  aria-label="Swap starting location and destination">&#8645; Swap</button>
+        </div>
+
         <div class="field">
           <label class="field-label" for="toSelect">Destination</label>
           <select class="select" id="toSelect">
@@ -94,6 +111,9 @@
       <div id="map"></div>
 
       <div class="map-tools">
+        <a class="tool-btn tool-btn-3d" href="3d-campus.html" title="Open Interactive 3D Campus">
+          <span aria-hidden="true">&#127760;</span><span class="label">3D View</span>
+        </a>
         <button class="tool-btn" id="locateBtn">
           <span aria-hidden="true">&#9678;</span><span class="label">My location</span>
         </button>
@@ -102,6 +122,9 @@
         </button>
         <button class="tool-btn hidden" id="hideRouteBtn">
           <span aria-hidden="true">&times;</span><span class="label">Clear route</span>
+        </button>
+        <button class="tool-btn tool-btn-sos" id="sosContactsBtn" title="Emergency Contacts & Helpline">
+          <span aria-hidden="true">&#128222;</span><span class="label">Emergency</span>
         </button>
       </div>
 
@@ -126,18 +149,66 @@
   </main>
 </div>
 
+<!-- Emergency Contacts Modal -->
+<div class="modal-overlay hidden" id="contactsModal" role="dialog" aria-modal="true" aria-labelledby="contactsModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <h2 class="modal-title" id="contactsModalTitle">&#128222; Emergency Contacts</h2>
+      <button class="modal-close" id="contactsModalClose" aria-label="Close contacts">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-subtitle">Directly dial campus security or your registered guardians during emergencies.</p>
+      <div class="contacts-list" id="contactsList">
+        <div class="contacts-loading">Loading contacts&hellip;</div>
+      </div>
+      <div class="contacts-add-section">
+        <button class="btn btn-ghost btn-sm" id="showAddContactFormBtn">+ Add New Contact</button>
+        <form id="addContactForm" class="contact-form hidden">
+          <div class="field">
+            <label class="field-label" for="contactNameInput">Name / Organization</label>
+            <input type="text" id="contactNameInput" class="input" placeholder="e.g. Dr. Ramesh Sharma (Father)" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="contactPhoneInput">Phone Number</label>
+              <input type="tel" id="contactPhoneInput" class="input" placeholder="e.g. +91 98765 43210" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="contactRelInput">Relationship</label>
+              <select id="contactRelInput" class="select">
+                <option value="Parent">Parent</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Campus Security">Campus Security</option>
+                <option value="Hostel Warden">Hostel Warden</option>
+                <option value="Friend">Friend</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="contact-form-actions">
+            <button type="submit" class="btn btn-primary btn-sm" id="saveContactBtn">Save Contact</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="cancelAddContactBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="js/config.js"></script>
-<script src="js/api.js"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/vvit-data.js?v=1"></script>
+<script src="js/api.js?v=3.2"></script>
 <script src="js/ui.js"></script>
-<script src="js/map.js"></script>
-<script src="js/search.js"></script>
+<script src="js/map.js?v=3"></script>
+<script src="js/search.js?v=2"></script>
 <script src="js/filters.js"></script>
-<script src="js/navigation.js"></script>
+<script src="js/navigation.js?v=2"></script>
 <script src="js/geolocation.js"></script>
-<script src="js/app.js"></script>
+<script src="js/auth-nav.js?v=3.3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

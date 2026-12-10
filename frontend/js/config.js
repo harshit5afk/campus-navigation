@@ -7,12 +7,11 @@ const CONFIG = {
   // Where the Spring Boot backend is running.
   API_BASE_URL: 'http://localhost:8080/api',
 
-  // Approximate centre of Sri Vijaya Vittala Institute of Technology,
-  // Dodda Gubbi Post, Hennur-Bagalur Road, Bangalore 560077.
-  // Replace with your own surveyed centre point.
-  campusCenter: { lat: 13.08510, lng: 77.66900 },
+  // Exact centre of Sri Vijaya Vittala Institute of Technology,
+  // #35/1, Hennur-Bagalur Main Road, Dodda Gubbi Post, Bangalore 560077.
+  campusCenter: { lat: 13.07702, lng: 77.66539 },
 
-  defaultZoom: 17,
+  defaultZoom: 18,
   focusZoom: 19,
   minZoom: 15,
   maxZoom: 21,

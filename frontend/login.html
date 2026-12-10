@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Student Login - Campus Navigation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <a href="index.html" class="auth-back-link">&larr; Back to Campus Map</a>
+      <div class="auth-logo">&#127891;</div>
+      <h1 class="auth-title">Campus Navigation</h1>
+      <p class="auth-subtitle">Sri Vijaya Vittala Institute of Technology</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" type="button">Sign In</button>
+      <button class="auth-tab" id="tabRegister" type="button">Create Account</button>
+    </div>
+
+    <div id="authAlert" class="auth-alert hidden"></div>
+
+    <!-- Sign In Form -->
+    <form id="loginForm" class="auth-form" autocomplete="on">
+      <div class="field">
+        <label class="field-label" for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" class="input" placeholder="student@vvit.ac.in" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" class="input" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+
+      <div class="auth-hint">
+        <span>Demo student: <code>student@vvit.ac.in</code> / <code>student123</code></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+        Sign In
+      </button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="auth-form hidden" autocomplete="on">
+      <div class="field">
+        <label class="field-label" for="regName">Full Name</label>
+        <input type="text" id="regName" class="input" placeholder="e.g. Rahul Sharma" required autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="regEmail">Email Address</label>
+        <input type="email" id="regEmail" class="input" placeholder="e.g. rahul@vvit.ac.in" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="regPassword">Password (min 6 characters)</label>
+        <input type="password" id="regPassword" class="input" placeholder="Create a password" required minlength="6" autocomplete="new-password">
+      </div>
+
+      <div class="auth-divider">
+        <span>Emergency Contact (Optional)</span>
+      </div>
+      <p class="auth-section-desc">Add a guardian or emergency contact for quick access during safety alerts on campus.</p>
+
+      <div class="field">
+        <label class="field-label" for="regContactName">Contact Person Name</label>
+        <input type="text" id="regContactName" class="input" placeholder="e.g. Dr. Ramesh Sharma">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="regContactPhone">Phone Number</label>
+          <input type="tel" id="regContactPhone" class="input" placeholder="e.g. +91 98765 43210">
+        </div>
+        <div class="field">
+          <label class="field-label" for="regContactRel">Relationship</label>
+          <select id="regContactRel" class="select">
+            <option value="Parent">Parent</option>
+            <option value="Guardian">Guardian</option>
+            <option value="Hostel Warden">Hostel Warden</option>
+            <option value="Friend">Friend</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="registerSubmitBtn">
+        Create Account &amp; Continue
+      </button>
+    </form>
+
+  </div>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script>
+  (function() {
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const authAlert = document.getElementById('authAlert');
+
+    const params = new URLSearchParams(window.location.search);
+    const redirectUrl = params.get('redirect') || 'index.html';
+
+    function showAlert(msg, isError = true) {
+      authAlert.textContent = msg;
+      authAlert.className = 'auth-alert ' + (isError ? 'auth-alert-error' : 'auth-alert-success');
+      authAlert.classList.remove('hidden');
+    }
+
+    function hideAlert() {
+      authAlert.classList.add('hidden');
+    }
+
+    tabLogin.addEventListener('click', () => {
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      loginForm.classList.remove('hidden');
+      registerForm.classList.add('hidden');
+      hideAlert();
+    });
+
+    tabRegister.addEventListener('click', () => {
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      registerForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+      hideAlert();
+    });
+
+    // Check if already logged in
+    if (Api.getToken()) {
+      Api.getProfile()
+        .then(user => {
+          Api.setUser(user);
+          showAlert(`Already signed in as ${user.name}. Redirecting...`, false);
+          setTimeout(() => { window.location.href = redirectUrl; }, 1000);
+        })
+        .catch(() => {
+          Api.clearToken();
+        });
+    }
+
+    // Login submit
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await Api.login({ email, password });
+        Api.setToken(res.token);
+        Api.setUser(res.user);
+        showAlert(`Welcome back, ${res.user.name}! Redirecting...`, false);
+        setTimeout(() => {
+          window.location.href = redirectUrl;
+        }, 800);
+      } catch (err) {
+        showAlert(err.message || 'Login failed. Please check your credentials.');
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    });
+
+    // Register submit
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+      const btn = document.getElementById('registerSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      const contactName = document.getElementById('regContactName').value.trim();
+      const contactPhone = document.getElementById('regContactPhone').value.trim();
+      const contactRel = document.getElementById('regContactRel').value;
+
+      try {
+        const res = await Api.register({ name, email, password });
+        Api.setToken(res.token);
+        Api.setUser(res.user);
+
+        // If emergency contact provided, add it
+        if (contactName && contactPhone) {
+          try {
+            await Api.createContact({
+              name: contactName,
+              phone: contactPhone,
+              relationship: contactRel
+            });
+          } catch (cErr) {
+            console.warn('Failed to save emergency contact during register:', cErr);
+          }
+        }
+
+        showAlert(`Account created successfully for ${res.user.name}! Redirecting...`, false);
+        setTimeout(() => {
+          window.location.href = redirectUrl;
+        }, 1000);
+      } catch (err) {
+        showAlert(err.message || 'Registration failed. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Create Account & Continue';
+      }
+    });
+
+  })();
+</script>
+</body>
+</html>

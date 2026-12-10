@@ -57,26 +57,58 @@ const Search = (() => {
       return;
     }
 
-    const results = State.facilities.filter(facility => matches(facility, term)).slice(0, 8);
+    const facResults = State.facilities
+      .filter(facility => matches(facility, term))
+      .map(facility => ({
+        kind: 'facility',
+        id: String(facility.id),
+        name: facility.name,
+        meta: `${facility.category}${facility.building ? ' \u00b7 ' + facility.building : ''}`,
+        colour: facility.categoryColour || CONFIG.fallbackColour
+      }));
+
+    const roomList = typeof VVIT_DATA !== 'undefined' ? VVIT_DATA.rooms : [];
+    const roomResults = roomList
+      .filter(r => `${r.code} ${r.name} ${r.floor} ${r.wing}`.toLowerCase().includes(term))
+      .map(r => ({
+        kind: 'room',
+        id: r.id,
+        name: `Room ${r.code} — ${r.name}`,
+        meta: `Block-A \u00b7 ${r.floor} (${r.wing} wing)`,
+        colour: '#1B5E4B',
+        room: r
+      }));
+
+    const results = facResults.concat(roomResults).slice(0, 10);
 
     if (results.length === 0) {
-      list.innerHTML = '<p class="empty-note">No facility matches that. Try a building name or a category like Food or Sports.</p>';
+      list.innerHTML = '<p class="empty-note">No facility or room matches that. Try Room 106, Library, Block-D, or Main Gate.</p>';
       return;
     }
 
-    list.innerHTML = results.map(facility => `
-      <button class="result-item" data-id="${facility.id}">
-        <span class="result-dot" style="background:${facility.categoryColour || CONFIG.fallbackColour}"></span>
+    list.innerHTML = results.map(item => `
+      <button class="result-item" data-kind="${item.kind}" data-id="${UI.escapeHtml(item.id)}">
+        <span class="result-dot" style="background:${item.colour}"></span>
         <span class="result-text">
-          <span class="result-name">${UI.escapeHtml(facility.name)}</span><br>
-          <span class="result-meta">${UI.escapeHtml(facility.category)}${
-            facility.building ? ' &middot; ' + UI.escapeHtml(facility.building) : ''}</span>
+          <span class="result-name">${UI.escapeHtml(item.name)}</span><br>
+          <span class="result-meta">${UI.escapeHtml(item.meta)}</span>
         </span>
       </button>
     `).join('');
 
     list.querySelectorAll('.result-item').forEach(button => {
-      button.addEventListener('click', () => onPick(Number(button.dataset.id)));
+      button.addEventListener('click', () => {
+        if (button.dataset.kind === 'room') {
+          const room = roomList.find(r => r.id === button.dataset.id);
+          if (room) {
+            CampusMap.instance.flyTo([room.latitude, room.longitude], CONFIG.focusZoom, { duration: 0.7 });
+            Navigation.setDestination(room.id);
+            UI.toast(`Room ${room.code} (${room.floor}) set as Destination`, 'info', 3500);
+          }
+        } else {
+          onPick(Number(button.dataset.id));
+        }
+      });
     });
   }
 
